@@ -77,7 +77,7 @@ const TAB_GROUPS = [
   {
     label: 'Portfolio',
     tabs: [
-      { id: 'investment', label: 'Invest Engine', icon: 'auto_awesome' },
+      { id: 'investment', label: 'Invest Engine', icon: 'trending_up' },
       { id: 'portfolio', label: 'Portfolio', icon: 'account_balance_wallet' },
     ],
   },

@@ -9,7 +9,6 @@ import {
   ChangeBadge,
   EmptyState,
   Field,
-  Icon,
   PageHeader,
   Spinner,
 } from '../../components/common/ui';
@@ -290,7 +289,7 @@ const BacktestLabDashboard = () => {
                 onClick={handleRunBacktest}
                 disabled={loading}
               >
-                {loading ? <Spinner size="sm" /> : <Icon name="play_arrow" size={18} />}
+                {loading && <Spinner size="sm" />}
                 <span>{loading ? 'Replaying Strategy...' : 'Run Backtest'}</span>
               </button>
 
@@ -332,7 +331,6 @@ const BacktestLabDashboard = () => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Net Portfolio Value</span>
-                    <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
                   <div className="kpi-card__value mono-num">{formatINR(m.final_capital, 0)}</div>
                   <div className="kpi-card__foot mono-num">
@@ -344,7 +342,6 @@ const BacktestLabDashboard = () => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Net Alpha vs Benchmark</span>
-                    <Icon name="trending_up" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
                   <div className={`kpi-card__value mono-num ${m.alpha_pct >= 0 ? 'is-up' : 'is-down'}`}>
                     {formatSigned(m.alpha_pct)}%
@@ -357,7 +354,6 @@ const BacktestLabDashboard = () => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Sharpe &amp; Sortino</span>
-                    <Icon name="equalizer" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
                   <div className="kpi-card__value mono-num">{m.sharpe_ratio}</div>
                   <div className="kpi-card__foot mono-num">
@@ -369,7 +365,6 @@ const BacktestLabDashboard = () => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Max Drawdown</span>
-                    <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
                   <div className="kpi-card__value mono-num is-down">-{m.max_drawdown_pct}%</div>
                   <div className="kpi-card__foot mono-num">

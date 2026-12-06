@@ -22,19 +22,16 @@ import { formatINR, isCancelledError } from '../../utils/formatters';
 const METHODOLOGY_STEPS = [
   {
     step: '01',
-    icon: 'query_stats',
     title: 'Stacking Ensemble Return',
     detail: 'Forecasts target-date return across 100 liquid NSE bluechips.',
   },
   {
     step: '02',
-    icon: 'shield',
     title: 'GARCH Volatility Calibration',
     detail: 'Penalizes unstable variance and measures model consensus.',
   },
   {
     step: '03',
-    icon: 'newspaper',
     title: 'FinBERT News Sentiment',
     detail: 'Integrates headline tone into a composite alpha score.',
   },
@@ -289,7 +286,7 @@ const AiInvestmentEngine = () => {
                 onClick={startProcessing}
                 disabled={status === 'PROCESSING'}
               >
-                {status === 'PROCESSING' ? <Spinner size="sm" /> : <Icon name="radar" size={18} />}
+                {status === 'PROCESSING' && <Spinner size="sm" />}
                 <span>
                   {status === 'PROCESSING'
                     ? 'Screening Equities...'
@@ -366,7 +363,6 @@ const AiInvestmentEngine = () => {
                 {METHODOLOGY_STEPS.map((m) => (
                   <div key={m.step} className="methodology-tile">
                     <div className="methodology-tile__top">
-                      <Icon name={m.icon} size={18} className="methodology-tile__icon" />
                       <span className="methodology-tile__step mono-num">Step {Number(m.step)}</span>
                     </div>
                     <h4>{m.title}</h4>
@@ -481,8 +477,6 @@ const AiInvestmentEngine = () => {
 
               <Card className="verdict-card">
                 <CardHeader
-                  icon="psychology"
-                  iconTone="primary"
                   title="AI Investment Verdict"
                   subtitle="Cross-sectional rationale based on return, volatility, and sentiment scores"
                 />

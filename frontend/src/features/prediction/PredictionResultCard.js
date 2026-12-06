@@ -159,21 +159,15 @@ const PredictionResultCard = ({
       {modelMetrics && (
         <div className="validation-strip" aria-label="Out-of-sample validation metrics">
           <div className="validation-item">
-            <span className="validation-item__label">
-              <Icon name="check_circle" size={14} /> Dir. Accuracy
-            </span>
+            <span className="validation-item__label">Dir. Accuracy</span>
             <span className="validation-item__value mono-num">{modelMetrics.directional_accuracy_pct}%</span>
           </div>
           <div className="validation-item">
-            <span className="validation-item__label">
-              <Icon name="straighten" size={14} /> MAPE
-            </span>
+            <span className="validation-item__label">MAPE</span>
             <span className="validation-item__value mono-num">{modelMetrics.mape_pct}%</span>
           </div>
           <div className="validation-item">
-            <span className="validation-item__label">
-              <Icon name="trending_up" size={14} /> Skill vs Naive
-            </span>
+            <span className="validation-item__label">Skill vs Naive</span>
             <span
               className={`validation-item__value mono-num ${
                 modelMetrics.skill_vs_naive_pct >= 0 ? 'is-up' : 'is-down'
@@ -185,9 +179,7 @@ const PredictionResultCard = ({
           </div>
           {modelMetrics.rank_ic !== undefined && (
             <div className="validation-item">
-              <span className="validation-item__label">
-                <Icon name="equalizer" size={14} /> Rank IC
-              </span>
+              <span className="validation-item__label">Rank IC</span>
               <span
                 className={`validation-item__value mono-num ${modelMetrics.rank_ic >= 0 ? 'is-up' : 'is-down'}`}
               >

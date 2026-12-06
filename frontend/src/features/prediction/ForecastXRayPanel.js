@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge, Icon } from '../../components/common/ui';
+import { Badge } from '../../components/common/ui';
 import { formatPrice, formatSigned } from '../../utils/formatters';
 
 const toneClassFor = (val) => (Number(val) >= 0 ? 'up' : 'down');
@@ -35,7 +35,6 @@ const ForecastXRayPanel = ({ explainability }) => {
     <div className="xray-shell">
       <div className="xray-header">
         <div className="xray-header__title">
-          <Icon name="psychology" size={20} className="xray-header__icon" />
           <div>
             <h4>Explainable AI Forecast X-Ray</h4>
             <p>
@@ -45,8 +44,8 @@ const ForecastXRayPanel = ({ explainability }) => {
         </div>
 
         {consensus && (
-          <Badge tone={convictionTone} icon="verified">
-            {consensus.label} · {consensus.bullish_count}/{consensus.total_models} Bullish ({consensus.agreement_pct}%)
+          <Badge tone={convictionTone}>
+            {consensus.label}, {consensus.bullish_count}/{consensus.total_models} Bullish ({consensus.agreement_pct}%)
           </Badge>
         )}
       </div>

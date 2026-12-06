@@ -1,7 +1,7 @@
 import React from 'react';
 import { format } from 'date-fns';
 import SearchableSelect from '../../components/common/SearchableSelect';
-import { Card, CardHeader, Field, Icon, Spinner } from '../../components/common/ui';
+import { Card, CardHeader, Field, Spinner } from '../../components/common/ui';
 import { ALGORITHM_OPTIONS, PREDICTION_STOCK_OPTIONS } from '../../constants/stocks';
 
 const PredictionControlPanel = ({
@@ -61,7 +61,7 @@ const PredictionControlPanel = ({
         onClick={() => onPredict(stock, algorithm, date)}
         disabled={isLoading || !stock}
       >
-        {isLoading ? <Spinner size="sm" /> : <Icon name="auto_graph" size={18} />}
+        {isLoading && <Spinner size="sm" />}
         <span>{isLoading ? 'Running Forecast...' : 'Predict Trend'}</span>
       </button>
     </div>

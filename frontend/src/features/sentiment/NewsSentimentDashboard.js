@@ -132,7 +132,7 @@ const NewsSentimentDashboard = () => {
             onClick={() => fetchSentiment(stock)}
             disabled={loading || !stock}
           >
-            {loading ? <Spinner size="sm" /> : <Icon name="analytics" size={18} />}
+            {loading && <Spinner size="sm" />}
             <span>{loading ? 'Analyzing...' : 'Analyze Sentiment'}</span>
           </button>
         </div>
@@ -256,7 +256,6 @@ const NewsSentimentDashboard = () => {
                             </span>
                           )}
                           <span className="news-row__time mono-num">
-                            <Icon name="schedule" size={14} />
                             {formatUnixOrIsoDate(item.time)}
                           </span>
                         </div>

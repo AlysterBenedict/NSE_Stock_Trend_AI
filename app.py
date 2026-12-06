@@ -7,8 +7,8 @@ import socket
 # Avoid initializing ZeroGPU CUDA in the main FastAPI process on Hugging Face Spaces
 os.environ.setdefault("NEUROSTOCK_FORCE_CPU", "1")
 
-import gradio as gr
 import spaces
+import gradio as gr
 import uvicorn
 
 from backend.app import app as fastapi_app
@@ -89,7 +89,27 @@ def _find_open_port(preferred: int = 7860) -> int:
     return preferred
 
 
+def _notify_zerogpu_startup() -> None:
+    """Register @spaces.GPU handlers with Hugging Face ZeroGPU when booting via Uvicorn."""
+    try:
+        from spaces import zero as spaces_zero
+    except Exception:
+        return
+    try:
+        if hasattr(spaces_zero, "startup"):
+            spaces_zero.startup()
+            logger.info("ZeroGPU startup report sent via spaces.zero.startup()")
+            return
+        client = getattr(spaces_zero, "client", None)
+        if client is not None and hasattr(client, "startup_report"):
+            client.startup_report()
+            logger.info("ZeroGPU startup report sent via spaces.zero.client.startup_report()")
+    except Exception as exc:
+        logger.warning("ZeroGPU startup notification skipped: %s", exc)
+
+
 if __name__ == "__main__":
+    _notify_zerogpu_startup()
     raw_port = os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("PORT") or "7860"
     port = _find_open_port(int(raw_port))
     logger.info("Starting NeuroStock Space server on port %d", port)

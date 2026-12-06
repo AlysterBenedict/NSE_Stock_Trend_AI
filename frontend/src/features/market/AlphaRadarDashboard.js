@@ -250,7 +250,6 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                       className="btn btn--primary btn--sm"
                       onClick={() => onAddToOptimizer(topLeaders.map((s) => s.name))}
                     >
-                      <Icon name="account_balance_wallet" size={15} />
                       <span>Optimize Top 5</span>
                     </button>
                   )
@@ -312,9 +311,6 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
           <Card className="table-card">
             <div className="card-header table-card__head">
               <div className="card-header__lead">
-                <span className="card-header__icon card-header__icon--primary" aria-hidden="true">
-                  <Icon name="table_chart" size={19} />
-                </span>
                 <div className="card-header__text">
                   <h2 className="card-header__title">Full NSE 100 Alpha Leaderboard</h2>
                   <p className="card-header__subtitle">

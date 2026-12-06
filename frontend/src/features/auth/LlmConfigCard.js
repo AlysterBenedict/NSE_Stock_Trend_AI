@@ -107,7 +107,6 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
           </Field>
 
           <p className="llm-security-note">
-            <Icon name="lock" size={14} />
             <span>AES-256-GCM encrypted &amp; bound to your account. Future logins open directly.</span>
           </p>
 
@@ -123,7 +122,7 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
               className="btn btn--primary btn--block"
               disabled={saving || !apiKey.trim()}
             >
-              {saving ? <Spinner size="sm" /> : <Icon name="verified_user" size={18} />}
+              {saving && <Spinner size="sm" />}
               <span>{saving ? 'Encrypting & Saving...' : 'Save & Continue'}</span>
             </button>
             <button
@@ -133,7 +132,6 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
               disabled={saving}
             >
               <span>Skip</span>
-              <Icon name="arrow_forward" size={17} />
             </button>
           </div>
         </form>

@@ -380,7 +380,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                       onClick={handleLoadTopAiPicks}
                       disabled={loadingTopPicks}
                     >
-                      {loadingTopPicks ? <Spinner size="sm" /> : <Icon name="radar" size={15} />}
+                      {loadingTopPicks && <Spinner size="sm" />}
                       <span>Load Top 5 AI Alpha Picks</span>
                     </button>
                   </Field>
@@ -468,7 +468,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                   onClick={handleCalculate}
                   disabled={loading || !stock}
                 >
-                  {loading ? <Spinner size="sm" /> : <Icon name="trending_up" size={18} />}
+                  {loading && <Spinner size="sm" />}
                   <span>{loading ? 'Simulating 10,000 Paths...' : 'Project Growth'}</span>
                 </button>
               ) : (
@@ -478,7 +478,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                   onClick={handleOptimizePortfolio}
                   disabled={optLoading || basket.length < 2}
                 >
-                  {optLoading ? <Spinner size="sm" /> : <Icon name="auto_graph" size={18} />}
+                  {optLoading && <Spinner size="sm" />}
                   <span>{optLoading ? 'Optimizing & Simulating...' : 'Optimize & Simulate'}</span>
                 </button>
               )}
@@ -492,7 +492,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
           </Card>
 
           <Card className="note-card">
-            <Icon name="calculate" size={18} className="note-card__icon" />
             <div>
               <h4 className="note-card__title">
                 {labMode === 'single' ? 'Monte Carlo Calibration' : 'Cholesky-Correlated GARCH'}
@@ -546,7 +545,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Median Value (P50)</span>
-                    <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
                   <div className="kpi-card__value mono-num">{formatINR(result.final_value, 0)}</div>
                   <div className="kpi-card__foot mono-num">
@@ -558,7 +556,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Annualized Return (CAGR)</span>
-                    <Icon name="auto_graph" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
                   <div className="kpi-card__value mono-num">{result.cagr}%</div>
                   <div className="kpi-card__foot mono-num">
@@ -571,7 +568,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Risk &amp; Ratios</span>
-                    <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
                   <div className="kpi-card__tag-row">
                     <Badge tone={riskTone(result.risk_score)}>{result.risk_score}</Badge>
@@ -665,7 +661,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Median Value (P50)</span>
-                    <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
                   <div className="kpi-card__value mono-num">{formatINR(optResult.final_value, 0)}</div>
                   <div className="kpi-card__foot mono-num">
@@ -677,7 +672,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Expected CAGR</span>
-                    <Icon name="auto_graph" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
                   <div className="kpi-card__value mono-num">{optResult.cagr}%</div>
                   <div className="kpi-card__foot mono-num">
@@ -689,7 +683,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Portfolio Risk</span>
-                    <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
                   <div className="kpi-card__value mono-num">{optResult.portfolio_vol_pct}%</div>
                   <div className="kpi-card__foot mono-num">
@@ -700,7 +693,6 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>95% VaR / CVaR</span>
-                    <Icon name="warning" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
                   <div className="kpi-card__value mono-num">{formatINR(optResult.var_95, 0)}</div>
                   <div className="kpi-card__foot mono-num">

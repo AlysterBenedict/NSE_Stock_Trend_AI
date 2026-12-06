@@ -178,7 +178,6 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                           onClose();
                         }}
                       >
-                        <Icon name="query_stats" size={15} />
                         <span>Forecast</span>
                       </button>
                       {quote && (

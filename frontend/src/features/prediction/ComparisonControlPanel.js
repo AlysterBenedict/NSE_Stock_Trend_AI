@@ -1,7 +1,7 @@
 import React from 'react';
 import { format } from 'date-fns';
 import SearchableSelect from '../../components/common/SearchableSelect';
-import { Card, Field, Icon, Spinner } from '../../components/common/ui';
+import { Card, Field, Spinner } from '../../components/common/ui';
 import { ALGORITHM_OPTIONS, PREDICTION_STOCK_OPTIONS } from '../../constants/stocks';
 
 const ComparisonControlPanel = ({
@@ -66,7 +66,7 @@ const ComparisonControlPanel = ({
           onClick={() => onPredict(stock, algo1, algo2, date)}
           disabled={isLoading || !stock}
         >
-          {isLoading ? <Spinner size="sm" /> : <Icon name="compare_arrows" size={18} />}
+          {isLoading && <Spinner size="sm" />}
           <span>{isLoading ? 'Comparing...' : 'Run Comparison'}</span>
         </button>
       </div>

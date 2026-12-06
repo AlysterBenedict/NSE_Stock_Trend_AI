@@ -130,9 +130,6 @@ const MarketOverviewDashboard = () => {
                 className="breadth-ribbon__mover"
                 onClick={() => setSelectedStock(summary.topGainer)}
               >
-                <span className="breadth-mover__dir is-up" aria-hidden="true">
-                  <Icon name="trending_up" size={18} />
-                </span>
                 <div className="breadth-mover__text">
                   <span className="breadth-mover__label">Session Leader</span>
                   <span className="breadth-mover__name">{summary.topGainer.name}</span>
@@ -145,9 +142,6 @@ const MarketOverviewDashboard = () => {
                 className="breadth-ribbon__mover"
                 onClick={() => setSelectedStock(summary.topDecliner)}
               >
-                <span className="breadth-mover__dir is-down" aria-hidden="true">
-                  <Icon name="trending_down" size={18} />
-                </span>
                 <div className="breadth-mover__text">
                   <span className="breadth-mover__label">Steepest Pullback</span>
                   <span className="breadth-mover__name">{summary.topDecliner.name}</span>

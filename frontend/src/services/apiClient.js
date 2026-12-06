@@ -1,8 +1,14 @@
 import axios from 'axios';
 import { auth } from './firebaseAuth';
 
+const isLocalDev =
+  process.env.NODE_ENV === 'development' &&
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+  process.env.REACT_APP_USE_REMOTE_API !== 'true';
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL || '',
+  baseURL: isLocalDev ? '' : process.env.REACT_APP_API_BASE_URL || '',
   timeout: 60000,
 });
 

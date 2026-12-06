@@ -111,7 +111,7 @@ export const STOCK_SYMBOL_MAP = Object.fromEntries(
 );
 
 export const ALGORITHM_OPTIONS = [
-  { value: 'Ensemble', label: 'Ensemble (Stacking AI — Recommended)' },
+  { value: 'Ensemble', label: 'Stacking Ensemble (Default)' },
   { value: 'LightGBM', label: 'LightGBM' },
   { value: 'CatBoost', label: 'CatBoost' },
   { value: 'XGBoost', label: 'XGBoost' },

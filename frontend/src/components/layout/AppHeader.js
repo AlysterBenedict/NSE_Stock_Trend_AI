@@ -93,7 +93,6 @@ const AppHeader = ({
           <BrandMark size={32} />
           <div className="brand__lockup">
             <span className="brand__name">NeuroStock</span>
-            <span className="brand__market">NSE</span>
           </div>
         </div>
 
@@ -212,7 +211,6 @@ const AppHeader = ({
                             onClick={() => onTabChange(tab.id)}
                             onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
                           >
-                            <Icon name={tab.icon} size={16} fill={active} />
                             <span>{tab.label}</span>
                           </button>
                         );

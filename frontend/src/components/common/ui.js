@@ -56,14 +56,9 @@ export const Card = ({ as: Tag = 'section', className = '', children, ...rest })
   </Tag>
 );
 
-export const CardHeader = ({ icon, iconTone = 'primary', title, subtitle, actions }) => (
+export const CardHeader = ({ title, subtitle, actions }) => (
   <div className="card-header">
     <div className="card-header__lead">
-      {icon && (
-        <span className={`card-header__icon card-header__icon--${iconTone}`} aria-hidden="true">
-          <Icon name={icon} size={19} />
-        </span>
-      )}
       <div className="card-header__text">
         <h2 className="card-header__title">{title}</h2>
         {subtitle && <p className="card-header__subtitle">{subtitle}</p>}
@@ -73,24 +68,18 @@ export const CardHeader = ({ icon, iconTone = 'primary', title, subtitle, action
   </div>
 );
 
-export const Badge = ({ tone = 'neutral', icon, children, className = '' }) => (
+export const Badge = ({ tone = 'neutral', children, className = '' }) => (
   <span className={`badge badge--${tone}${className ? ` ${className}` : ''}`}>
-    {icon && <Icon name={icon} size={13} />}
     {children}
   </span>
 );
 
-/** Percentage / value change pill with a directional glyph. */
+/** Percentage / value change pill. */
 export const ChangeBadge = ({ value, suffix = '%', digits = 2 }) => {
   const tone = toneOf(value);
   const n = Number(value);
-  const glyph = tone === 'up' ? 'north_east' : tone === 'down' ? 'south_east' : 'horizontal_rule';
   const text = Number.isFinite(n) ? `${n > 0 ? '+' : ''}${n.toFixed(digits)}${suffix}` : `${value}${suffix}`;
-  return (
-    <Badge tone={tone} icon={glyph}>
-      {text}
-    </Badge>
-  );
+  return <Badge tone={tone}>{text}</Badge>;
 };
 
 export const Spinner = ({ size = 'md' }) => (
@@ -104,11 +93,8 @@ export const Loader = ({ label = 'Loading…', className = '' }) => (
   </div>
 );
 
-export const EmptyState = ({ icon = 'insights', title, description, children }) => (
+export const EmptyState = ({ title, description, children }) => (
   <div className="empty-state">
-    <span className="empty-state__icon" aria-hidden="true">
-      <Icon name={icon} size={24} />
-    </span>
     {title && <h3 className="empty-state__title">{title}</h3>}
     {description && <p className="empty-state__description">{description}</p>}
     {children}
@@ -126,12 +112,9 @@ export const Callout = ({ tone = 'neutral', icon = 'info', title, children }) =>
 );
 
 /** Label + value block used in KPI strips. */
-export const Stat = ({ label, value, hint, tone, icon, emphasis = false }) => (
+export const Stat = ({ label, value, hint, tone, emphasis = false }) => (
   <div className={`stat${tone ? ` stat--${tone}` : ''}${emphasis ? ' stat--emphasis' : ''}`}>
-    <span className="stat__label">
-      {icon && <Icon name={icon} size={14} />}
-      {label}
-    </span>
+    <span className="stat__label">{label}</span>
     <span className="stat__value">{value}</span>
     {hint && <span className="stat__hint">{hint}</span>}
   </div>

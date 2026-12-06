@@ -111,7 +111,7 @@ const LoginPage = ({ toggleForm }) => {
           )}
 
           <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
-            {loading ? <Spinner size="sm" /> : <Icon name="login" size={18} />}
+            {loading && <Spinner size="sm" />}
             <span>{loading ? 'Logging in...' : 'Login'}</span>
           </button>
         </form>

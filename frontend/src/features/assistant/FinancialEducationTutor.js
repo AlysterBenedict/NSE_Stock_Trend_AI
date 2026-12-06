@@ -47,7 +47,6 @@ const FinancialEducationTutor = () => {
           {messages.map((msg, index) => (
             <div key={index} className={`tutor-entry tutor-entry--${msg.role}`}>
               <div className="tutor-entry__meta">
-                <Icon name={msg.role === 'user' ? 'person' : 'school'} size={15} />
                 <span>{msg.role === 'user' ? 'Your Question' : 'FinTeach'}</span>
               </div>
               <div className={`tutor-entry__body tutor-entry__body--${msg.role}`}>
@@ -61,7 +60,6 @@ const FinancialEducationTutor = () => {
           {isLoading && (
             <div className="tutor-entry tutor-entry--bot">
               <div className="tutor-entry__meta">
-                <Icon name="school" size={15} />
                 <span>FinTeach</span>
               </div>
               <div className="tutor-entry__body tutor-entry__body--bot">
@@ -86,7 +84,6 @@ const FinancialEducationTutor = () => {
                 onClick={() => handleSend(s)}
                 disabled={isLoading}
               >
-                <Icon name="lightbulb" size={14} />
                 <span>{s}</span>
               </button>
             ))}
