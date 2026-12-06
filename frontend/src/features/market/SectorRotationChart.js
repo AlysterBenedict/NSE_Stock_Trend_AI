@@ -44,17 +44,14 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
         role="img"
         aria-label="NSE Sector Rotation Quadrant"
       >
-        {/* Subtle quadrant tints */}
-        <rect x={zeroX} y={pad.top} width={pad.left + plotW - zeroX} height={zeroY - pad.top} fill="rgba(93, 122, 104, 0.08)" />
-        <rect x={pad.left} y={pad.top} width={zeroX - pad.left} height={zeroY - pad.top} fill="rgba(127, 85, 54, 0.05)" />
-        <rect x={zeroX} y={zeroY} width={pad.left + plotW - zeroX} height={pad.top + plotH - zeroY} fill="rgba(127, 85, 54, 0.05)" />
-        <rect x={pad.left} y={zeroY} width={zeroX - pad.left} height={pad.top + plotH - zeroY} fill="rgba(156, 100, 109, 0.08)" />
+        <rect x={zeroX} y={pad.top} width={pad.left + plotW - zeroX} height={zeroY - pad.top} fill={colors.quadLead} />
+        <rect x={pad.left} y={pad.top} width={zeroX - pad.left} height={zeroY - pad.top} fill={colors.quadMid} />
+        <rect x={zeroX} y={zeroY} width={pad.left + plotW - zeroX} height={pad.top + plotH - zeroY} fill={colors.quadMid} />
+        <rect x={pad.left} y={zeroY} width={zeroX - pad.left} height={pad.top + plotH - zeroY} fill={colors.quadLag} />
 
-        {/* Crosshair axes */}
         <line x1={pad.left} y1={zeroY} x2={pad.left + plotW} y2={zeroY} stroke={colors.grid} strokeWidth="1.5" strokeDasharray="4 4" />
         <line x1={zeroX} y1={pad.top} x2={zeroX} y2={pad.top + plotH} stroke={colors.grid} strokeWidth="1.5" strokeDasharray="4 4" />
 
-        {/* Quadrant corner labels */}
         <text x={pad.left + plotW - 6} y={pad.top + 14} textAnchor="end" className="rotation-quad-label" fill={colors.up}>
           LEADING
         </text>
@@ -68,7 +65,6 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
           LAGGING
         </text>
 
-        {/* Sector bubbles */}
         {sectors.map((sec) => {
           const cx = xOf(Number(sec.mom_21d_pct) || 0);
           const cy = yOf(Number(sec.mom_63d_pct) || 0);
@@ -77,13 +73,27 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
           const isHover = hovered?.sector === sec.sector;
           const fill = colorForQuadrant(sec.quadrant);
 
+          const toggleSector = () => onSelectSector?.(isSelected ? 'All' : sec.sector);
+
           return (
             <g
               key={sec.sector}
               className="rotation-node"
-              onClick={() => onSelectSector?.(activeSector === sec.sector ? 'All' : sec.sector)}
+              tabIndex={0}
+              role="button"
+              aria-pressed={isSelected}
+              aria-label={`Filter by ${sec.sector} (${sec.quadrant}, ${sec.stock_count} stocks)`}
+              onClick={toggleSector}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleSector();
+                }
+              }}
               onMouseEnter={() => setHovered(sec)}
               onMouseLeave={() => setHovered(null)}
+              onFocus={() => setHovered(sec)}
+              onBlur={() => setHovered(null)}
               style={{ cursor: 'pointer' }}
             >
               <circle
@@ -91,8 +101,8 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
                 cy={cy}
                 r={isSelected || isHover ? r + 3 : r}
                 fill={fill}
-                fillOpacity={isSelected ? 0.92 : 0.72}
-                stroke={isSelected ? colors.historical : '#ffffff'}
+                fillOpacity={isSelected ? 0.94 : 0.74}
+                stroke={isSelected ? colors.historical : colors.surfaceStroke}
                 strokeWidth={isSelected ? 2.5 : 1.5}
               />
               <text
@@ -108,7 +118,6 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
           );
         })}
 
-        {/* Axis captions */}
         <text x={pad.left + plotW / 2} y={height - 8} textAnchor="middle" className="rotation-axis-title" fill={colors.text}>
           21-Day Sector Momentum vs Nifty Median (%)
         </text>
@@ -131,7 +140,7 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
             {hovered.quadrant}
           </span>{' '}
           · AI Avg Forecast:{' '}
-          <strong>
+          <strong className="mono-num">
             {hovered.avg_pred_ret_pct >= 0 ? '+' : ''}
             {hovered.avg_pred_ret_pct}%
           </strong>{' '}
@@ -139,7 +148,7 @@ const SectorRotationChart = ({ sectors = [], activeSector = 'All', onSelectSecto
         </div>
       ) : (
         <div className="rotation-tooltip rotation-tooltip--muted">
-          Click any sector bubble to filter the 100-stock Alpha Leaderboard below.
+          Select any sector node to filter the 100-stock Alpha Leaderboard below.
         </div>
       )}
     </div>

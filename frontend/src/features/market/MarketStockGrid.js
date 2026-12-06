@@ -49,35 +49,29 @@ const MarketStockGrid = ({ data, onSelectStock }) => {
         const watched = isWatched(stock.symbol) || isWatched(stock.name);
 
         return (
-          <div
-            key={stock.symbol}
-            role="button"
-            tabIndex={0}
-            className="stock-card"
-            onClick={() => onSelectStock(stock)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onSelectStock(stock);
-              }
-            }}
-          >
+          <article key={stock.symbol} className="stock-card">
             <div className="stock-card__top">
               <div className="stock-card__identity">
-                <h3 className="stock-card__name">{stock.name}</h3>
+                <h3 className="stock-card__name">
+                  <button
+                    type="button"
+                    className="stock-card__trigger"
+                    onClick={() => onSelectStock(stock)}
+                  >
+                    {stock.name}
+                  </button>
+                </h3>
                 <span className="stock-card__meta">
-                  {ticker} · NSE{sector ? ` · ${sector}` : ''}
+                  <span className="mono-num">{ticker}</span> · NSE{sector ? ` · ${sector}` : ''}
                 </span>
               </div>
               <div className="stock-card__top-actions">
                 <button
                   type="button"
                   className={`watch-star${watched ? ' is-watched' : ''}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleWatch(stock);
-                  }}
+                  onClick={() => toggleWatch(stock)}
                   aria-label={watched ? `Remove ${stock.name} from watchlist` : `Add ${stock.name} to watchlist`}
+                  aria-pressed={watched}
                   title={watched ? 'Remove from watchlist' : 'Add to watchlist'}
                 >
                   <Icon name="star" size={16} fill={watched} />
@@ -88,14 +82,14 @@ const MarketStockGrid = ({ data, onSelectStock }) => {
 
             <div className="stock-card__bottom">
               <div className="stock-card__pricing">
-                <div className="stock-card__price">₹{formatPrice(stock.price)}</div>
-                <div className={`stock-card__delta stock-card__delta--${tone}`}>
+                <div className="stock-card__price mono-num">₹{formatPrice(stock.price)}</div>
+                <div className={`stock-card__delta stock-card__delta--${tone} mono-num`}>
                   {formatSigned(stock.change)} today
                 </div>
               </div>
               <IntradayTrace close={stock.close} open={stock.open} price={stock.price} tone={tone} />
             </div>
-          </div>
+          </article>
         );
       })}
     </div>

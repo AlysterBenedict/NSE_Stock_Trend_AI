@@ -50,7 +50,6 @@ const EfficientFrontierChart = ({ frontier }) => {
   return (
     <div className="frontier-wrap">
       <svg viewBox={`0 0 ${width} ${height}`} className="rotation-svg" role="img" aria-label="Markowitz Efficient Frontier">
-        {/* Horizontal grid lines */}
         {[0.2, 0.5, 0.8].map((frac) => {
           const rVal = minR + (maxR - minR) * frac;
           const yy = yOf(rVal);
@@ -64,7 +63,6 @@ const EfficientFrontierChart = ({ frontier }) => {
           );
         })}
 
-        {/* Random portfolio cloud */}
         {cloud.map((pt, idx) => (
           <circle
             key={idx}
@@ -76,7 +74,6 @@ const EfficientFrontierChart = ({ frontier }) => {
           />
         ))}
 
-        {/* Efficient Frontier Curve */}
         {pathD && (
           <path
             d={pathD}
@@ -88,18 +85,23 @@ const EfficientFrontierChart = ({ frontier }) => {
           />
         )}
 
-        {/* Strategy markers */}
         {Object.entries(MARKER_META).map(([key, meta]) => {
           const pt = markers[key];
           if (!pt) return null;
           const st = markerStyles[key] || { fill: colors.primary, r: 6 };
           const cx = xOf(pt.vol_pct);
           const cy = yOf(pt.ret_pct);
+          const summary = `${meta.label}: Ret ${pt.ret_pct}% · Vol ${pt.vol_pct}% · Sharpe ${pt.sharpe}`;
           return (
             <g
               key={key}
-              onMouseEnter={() => setHoverLabel(`${meta.label}: Ret ${pt.ret_pct}% | Vol ${pt.vol_pct}% | Sharpe ${pt.sharpe}`)}
+              tabIndex={0}
+              role="button"
+              aria-label={summary}
+              onMouseEnter={() => setHoverLabel(summary)}
               onMouseLeave={() => setHoverLabel(null)}
+              onFocus={() => setHoverLabel(summary)}
+              onBlur={() => setHoverLabel(null)}
               style={{ cursor: 'pointer' }}
             >
               <circle
@@ -107,7 +109,7 @@ const EfficientFrontierChart = ({ frontier }) => {
                 cy={cy}
                 r={st.r}
                 fill={st.fill}
-                stroke="#ffffff"
+                stroke={colors.surfaceStroke}
                 strokeWidth="2"
               />
             </g>
@@ -135,13 +137,13 @@ const EfficientFrontierChart = ({ frontier }) => {
           if (!pt) return null;
           return (
             <span key={key} className="frontier-legend__item">
-              <span className="frontier-dot" style={{ background: markerStyles[key].fill }} />
-              {meta.label}: <strong>{pt.ret_pct}%</strong> / {pt.vol_pct}% vol
+              <span className="frontier-dot" style={{ background: markerStyles[key].fill, borderColor: colors.surfaceStroke }} />
+              {meta.label}: <strong className="mono-num">{pt.ret_pct}%</strong> / <span className="mono-num">{pt.vol_pct}%</span> vol
             </span>
           );
         })}
       </div>
-      {hoverLabel && <div className="rotation-tooltip">{hoverLabel}</div>}
+      {hoverLabel && <div className="rotation-tooltip mono-num">{hoverLabel}</div>}
     </div>
   );
 };

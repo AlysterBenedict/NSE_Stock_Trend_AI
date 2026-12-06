@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Design tokens
-   Sage / dusty-rose / warm-brown palette on a cool lavender-tinted surface.
+   NeuroStock Design System Tokens
+   Preserved color science: Sage / Warm Umber / Dusty Rose on
+   Cool Lavender-Tinted Paper (light) & Midnight Obsidian-Slate (dark).
    ========================================================================== */
 :root {
   /* Surfaces */
@@ -10,16 +11,16 @@
   --surface-container: #e7eeff;
   --surface-high: #dee8ff;
   --surface-highest: #d9e3f9;
-  --surface-glass: rgba(255, 255, 255, 0.82);
-  --surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --surface-glass: #ffffff;
+  --surface-glass-strong: #ffffff;
 
   /* Content */
   --on-surface: #121c2c;
   --on-surface-variant: #424843;
-  --on-surface-muted: #6b726c;
+  --on-surface-muted: #59615b;
   --outline: #727973;
   --outline-variant: #c2c8c2;
-  --hairline: rgba(18, 28, 44, 0.07);
+  --hairline: rgba(18, 28, 44, 0.09);
 
   /* Primary — sage */
   --primary: #456150;
@@ -33,7 +34,8 @@
 
   /* Interactive filled primary controls */
   --btn-primary-bg: #456150;
-  --btn-primary-hover: #5d7a68;
+  --btn-primary-hover: #385142;
+  --btn-primary-active: #2e4437;
   --btn-primary-fg: #ffffff;
   --btn-primary-border: transparent;
 
@@ -58,83 +60,106 @@
   --inverse-on-surface: #ebf1ff;
   --inverse-primary: #afceb9;
 
-  /* Feedback */
+  /* Feedback & Semantic Status */
   --error: #ba1a1a;
   --error-container: #ffdad6;
   --on-error-container: #93000a;
+  --status-online: #456150;
+  --status-offline: #ba1a1a;
 
   /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  /* Fixed Rem Type Scale (Operate & Read) */
+  --text-2xs: 0.6875rem;   /* 11px */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-lg: 1.0625rem;    /* 17px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-kpi: 1.625rem;    /* 26px */
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Architectural Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
   --radius-full: 999px;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 4px rgba(18, 28, 44, 0.04);
-  --shadow-sm: 0 10px 26px -8px rgba(45, 55, 72, 0.06);
-  --shadow-md: 0 16px 40px -12px rgba(45, 55, 72, 0.1);
-  --shadow-lg: 0 24px 60px -16px rgba(45, 55, 72, 0.18);
-  --shadow-hover: 0 18px 38px -10px rgba(93, 122, 104, 0.2);
-  --ring: 0 0 0 3px rgba(175, 206, 185, 0.55);
+  /* Elevation (Hairline rest, offset soft-blur only on overlays/drawers) */
+  --shadow-xs: 0 1px 2px rgba(18, 28, 44, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(18, 28, 44, 0.06);
+  --shadow-md: 0 12px 30px -8px rgba(18, 28, 44, 0.14);
+  --shadow-lg: 0 20px 48px -12px rgba(18, 28, 44, 0.22);
+  --shadow-hover: 0 4px 14px -4px rgba(69, 97, 80, 0.14);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 
   /* Semantic surface & component tints (light) */
-  --badge-up-border: transparent;
-  --badge-down-border: transparent;
-  --badge-secondary-border: transparent;
+  --badge-up-border: rgba(69, 97, 80, 0.18);
+  --badge-down-border: rgba(128, 76, 85, 0.18);
+  --badge-secondary-border: rgba(127, 85, 54, 0.18);
+  --card-bg: var(--surface-lowest);
   --card-top-sheen: none;
   --bar-up: var(--primary-container);
   --bar-down: var(--tertiary-fixed-dim);
   --mag-up: var(--primary-container);
   --mag-down: var(--tertiary-container);
-  --blob-sage: rgba(175, 206, 185, 0.24);
-  --blob-rose: rgba(255, 217, 221, 0.28);
-  --blob-mist: rgba(222, 232, 255, 0.48);
-  --header-bg: rgba(249, 249, 255, 0.88);
-  --header-border: rgba(18, 28, 44, 0.06);
-  --header-shadow: 0 1px 10px rgba(18, 28, 44, 0.03);
-  --footer-bg: rgba(255, 255, 255, 0.72);
-  --card-border: rgba(18, 28, 44, 0.055);
-  --card-border-hover: rgba(93, 122, 104, 0.25);
-  --well-bg: rgba(240, 243, 255, 0.52);
-  --well-border: rgba(18, 28, 44, 0.045);
-  --overlay-bg: rgba(249, 249, 255, 0.82);
-  --table-head-bg: rgba(240, 243, 255, 0.65);
-  --table-row-hover: rgba(240, 243, 255, 0.55);
-  --table-divider: rgba(18, 28, 44, 0.045);
-  --nav-divider: rgba(18, 28, 44, 0.1);
-  --tile-primary-bg: rgba(202, 234, 212, 0.65);
-  --tile-secondary-bg: rgba(255, 220, 197, 0.72);
-  --tile-tertiary-bg: rgba(255, 217, 221, 0.75);
-  --hero-up-bg: rgba(202, 234, 212, 0.38);
-  --hero-down-bg: rgba(255, 217, 221, 0.42);
-  --featured-bg: rgba(202, 234, 212, 0.38);
-  --featured-border: rgba(69, 97, 80, 0.16);
-  --callout-secondary-bg: rgba(255, 220, 197, 0.55);
-  --note-card-bg: rgba(240, 243, 255, 0.72);
-  --auth-highlight-bg: rgba(255, 255, 255, 0.65);
-  --chat-canvas-bg: rgba(249, 249, 255, 0.45);
-  --assistant-panel-bg: rgba(255, 255, 255, 0.94);
-  --assistant-head-bg: rgba(240, 243, 255, 0.65);
-  --assistant-body-bg: rgba(249, 249, 255, 0.55);
+  --header-bg: var(--surface);
+  --header-border: rgba(18, 28, 44, 0.09);
+  --header-shadow: none;
+  --footer-bg: var(--surface-low);
+  --card-border: rgba(18, 28, 44, 0.09);
+  --card-border-hover: rgba(69, 97, 80, 0.34);
+  --well-bg: var(--surface-low);
+  --well-border: rgba(18, 28, 44, 0.08);
+  --overlay-bg: rgba(249, 249, 255, 0.92);
+  --scrim: rgba(18, 28, 44, 0.44);
+  --table-head-bg: var(--surface-low);
+  --table-row-hover: rgba(231, 238, 255, 0.55);
+  --table-divider: rgba(18, 28, 44, 0.07);
+  --nav-divider: rgba(18, 28, 44, 0.12);
+  --hero-up-bg: rgba(202, 234, 212, 0.35);
+  --hero-down-bg: rgba(255, 217, 221, 0.38);
+  --featured-bg: rgba(202, 234, 212, 0.34);
+  --featured-border: rgba(69, 97, 80, 0.24);
+  --callout-secondary-bg: rgba(255, 220, 197, 0.52);
+  --note-card-bg: var(--surface-low);
+  --chat-canvas-bg: var(--surface);
+  --assistant-panel-bg: var(--surface-lowest);
+  --assistant-head-bg: var(--surface-low);
+  --assistant-body-bg: var(--surface);
   --option-selected-bg: rgba(202, 234, 212, 0.55);
-  --session-open-halo: rgba(202, 234, 212, 0.9);
-  --primary-btn-shadow: 0 8px 20px -8px rgba(69, 97, 80, 0.55);
-  --primary-btn-shadow-hover: 0 12px 24px -8px rgba(69, 97, 80, 0.6);
+  --primary-btn-shadow: none;
+  --primary-btn-shadow-hover: 0 2px 6px rgba(69, 97, 80, 0.26);
   --spinner-track: rgba(69, 97, 80, 0.2);
   --spinner-on-primary-track: rgba(255, 255, 255, 0.32);
-  --scrollbar-thumb: rgba(66, 72, 67, 0.2);
-  --scrollbar-thumb-hover: rgba(66, 72, 67, 0.32);
+  --scrollbar-thumb: rgba(66, 72, 67, 0.22);
+  --scrollbar-thumb-hover: rgba(66, 72, 67, 0.36);
 
   /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur: 220ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: var(--ease-out);
+  --dur-fast: 120ms;
+  --dur: 170ms;
+  --dur-slow: 260ms;
 
   /* Layout */
   --gutter: 24px;
@@ -149,16 +174,16 @@
   --surface-container: #1d2739;
   --surface-high: #253147;
   --surface-highest: #2e3d57;
-  --surface-glass: rgba(18, 24, 36, 0.84);
-  --surface-glass-strong: rgba(22, 30, 44, 0.94);
+  --surface-glass: #121824;
+  --surface-glass-strong: #171f2e;
 
   /* Content */
   --on-surface: #ebf0f7;
   --on-surface-variant: #a9b4c4;
-  --on-surface-muted: #7b889c;
-  --outline: #5f6d82;
+  --on-surface-muted: #8c99ad;
+  --outline: #6c7b92;
   --outline-variant: #324056;
-  --hairline: rgba(235, 240, 247, 0.08);
+  --hairline: rgba(235, 240, 247, 0.09);
 
   /* Primary — luminous sage text/accents + deep forest-sage filled controls */
   --primary: #86c8a0;
@@ -172,6 +197,7 @@
 
   --btn-primary-bg: #315442;
   --btn-primary-hover: #3d6751;
+  --btn-primary-active: #274435;
   --btn-primary-fg: #eefaf2;
   --btn-primary-border: rgba(134, 200, 160, 0.28);
 
@@ -196,66 +222,62 @@
   --inverse-on-surface: #ebf0f7;
   --inverse-primary: #86c8a0;
 
-  /* Feedback */
+  /* Feedback & Semantic Status */
   --error: #f29690;
-  --error-container: rgba(186, 26, 26, 0.22);
+  --error-container: rgba(186, 26, 26, 0.24);
   --on-error-container: #ffc7c2;
+  --status-online: #86c8a0;
+  --status-offline: #f29690;
 
-  /* Badges, bars, sheen, shadows & ultra-restrained ambient depth */
+  /* Badges, bars, shadows & solid obsidian surfaces */
   --badge-up-border: rgba(134, 200, 160, 0.24);
   --badge-down-border: rgba(229, 139, 153, 0.24);
   --badge-secondary-border: rgba(226, 177, 132, 0.24);
+  --card-bg: var(--surface-lowest);
   --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   --bar-up: #6db389;
   --bar-down: #b96e7a;
   --mag-up: #6db389;
   --mag-down: #c97785;
 
-  --shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.32);
-  --shadow-sm: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 20px 46px -12px rgba(0, 0, 0, 0.62);
-  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.74);
-  --shadow-hover: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
-  --ring: 0 0 0 3px rgba(134, 200, 160, 0.28);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 3px 10px -2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 16px 38px -8px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.74);
+  --shadow-hover: 0 6px 18px -4px rgba(0, 0, 0, 0.55);
+  --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
 
-  --blob-sage: rgba(69, 97, 80, 0.09);
-  --blob-rose: rgba(128, 76, 85, 0.07);
-  --blob-mist: rgba(45, 72, 118, 0.09);
-  --header-bg: rgba(11, 15, 23, 0.84);
-  --header-border: rgba(235, 240, 247, 0.08);
-  --header-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --footer-bg: rgba(14, 19, 29, 0.84);
-  --card-border: rgba(235, 240, 247, 0.07);
-  --card-border-hover: rgba(134, 200, 160, 0.3);
-  --well-bg: rgba(11, 15, 23, 0.58);
-  --well-border: rgba(235, 240, 247, 0.06);
-  --overlay-bg: rgba(11, 15, 23, 0.8);
+  --header-bg: var(--surface);
+  --header-border: rgba(235, 240, 247, 0.09);
+  --header-shadow: none;
+  --footer-bg: var(--surface-lowest);
+  --card-border: rgba(235, 240, 247, 0.09);
+  --card-border-hover: rgba(134, 200, 160, 0.32);
+  --well-bg: var(--surface-low);
+  --well-border: rgba(235, 240, 247, 0.07);
+  --overlay-bg: rgba(11, 15, 23, 0.9);
+  --scrim: rgba(6, 9, 15, 0.7);
   --table-head-bg: #151c2a;
-  --table-row-hover: rgba(37, 49, 71, 0.42);
-  --table-divider: rgba(235, 240, 247, 0.055);
-  --nav-divider: rgba(235, 240, 247, 0.1);
-  --tile-primary-bg: rgba(134, 200, 160, 0.14);
-  --tile-secondary-bg: rgba(226, 177, 132, 0.14);
-  --tile-tertiary-bg: rgba(229, 139, 153, 0.14);
+  --table-row-hover: rgba(37, 49, 71, 0.45);
+  --table-divider: rgba(235, 240, 247, 0.065);
+  --nav-divider: rgba(235, 240, 247, 0.11);
   --hero-up-bg: rgba(134, 200, 160, 0.11);
   --hero-down-bg: rgba(229, 139, 153, 0.11);
   --featured-bg: rgba(134, 200, 160, 0.12);
   --featured-border: rgba(134, 200, 160, 0.28);
   --callout-secondary-bg: rgba(226, 177, 132, 0.12);
-  --note-card-bg: rgba(23, 31, 46, 0.72);
-  --auth-highlight-bg: rgba(18, 24, 36, 0.74);
-  --chat-canvas-bg: rgba(11, 15, 23, 0.55);
-  --assistant-panel-bg: rgba(18, 24, 36, 0.96);
-  --assistant-head-bg: rgba(23, 31, 46, 0.9);
-  --assistant-body-bg: rgba(11, 15, 23, 0.62);
+  --note-card-bg: var(--surface-low);
+  --chat-canvas-bg: var(--surface);
+  --assistant-panel-bg: var(--surface-lowest);
+  --assistant-head-bg: var(--surface-low);
+  --assistant-body-bg: var(--surface);
   --option-selected-bg: rgba(134, 200, 160, 0.18);
-  --session-open-halo: rgba(134, 200, 160, 0.28);
-  --primary-btn-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.55);
-  --primary-btn-shadow-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.68);
+  --primary-btn-shadow: none;
+  --primary-btn-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.48);
   --spinner-track: rgba(134, 200, 160, 0.22);
   --spinner-on-primary-track: rgba(238, 250, 242, 0.28);
-  --scrollbar-thumb: rgba(235, 240, 247, 0.15);
-  --scrollbar-thumb-hover: rgba(235, 240, 247, 0.28);
+  --scrollbar-thumb: rgba(235, 240, 247, 0.18);
+  --scrollbar-thumb-hover: rgba(235, 240, 247, 0.32);
 }
 
 *,
@@ -271,20 +293,49 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--text-base);
+  line-height: 1.55;
   color: var(--on-surface);
   background: var(--surface);
+  caret-color: var(--primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
   overscroll-behavior-y: none;
-  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+:root[data-theme='dark'] body {
+  letter-spacing: 0.006em;
+  line-height: 1.6;
 }
 
 ::selection {
   background: var(--primary-fixed);
   color: var(--on-primary-fixed);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 h1,
@@ -297,12 +348,27 @@ p {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 button,
 input,
 select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+input[type='range'] {
+  accent-color: var(--primary);
 }
 
 button {
@@ -312,10 +378,24 @@ button {
 a {
   color: var(--primary);
   text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
 code {
   font-family: var(--font-mono);
+}
+
+.is-up {
+  color: var(--primary);
+}
+
+.is-down {
+  color: var(--tertiary);
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Scrollbars — quiet, thin */
@@ -335,7 +415,7 @@ code {
 
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -346,8 +426,37 @@ code {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 120ms !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+  }
+
+  .ticker-tape {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .spinner {
+    animation: reduced-pulse 1.6s ease-in-out infinite !important;
+  }
+
+  .shimmer-line,
+  .typing-dots span {
+    animation: none !important;
+    opacity: 0.7;
+  }
+}
+
+@keyframes reduced-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
   }
 }

@@ -25,6 +25,7 @@ const PredictionControlPanel = ({
     <div className="form-stack">
       <Field label="Equity" hint="NSE" htmlFor="stock-select">
         <SearchableSelect
+          id="stock-select"
           options={PREDICTION_STOCK_OPTIONS}
           value={stock}
           onChange={setStock}
@@ -34,6 +35,7 @@ const PredictionControlPanel = ({
 
       <Field label="Forecasting Model" htmlFor="algo-select">
         <SearchableSelect
+          id="algo-select"
           options={ALGORITHM_OPTIONS}
           value={algorithm}
           onChange={setAlgorithm}
@@ -45,7 +47,7 @@ const PredictionControlPanel = ({
         <input
           type="date"
           id="future-date"
-          className="input"
+          className="input mono-num"
           value={date}
           onChange={(e) => setDate(e.target.value)}
           min={format(new Date(), 'yyyy-MM-dd')}

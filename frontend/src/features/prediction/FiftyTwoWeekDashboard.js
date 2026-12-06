@@ -7,14 +7,13 @@ import FiftyTwoWeekAnalysisChart from './FiftyTwoWeekAnalysisChart';
 const FiftyTwoWeekDashboard = ({ stock, setStock }) => (
   <div className="page-stack">
     <PageHeader
-      eyebrow="252-Session Technical Structure"
-      icon="candlestick_chart"
       title="52-Week Analysis"
       description="Inspect trailing one-year price extremes, OHLC candlestick structure, 50-day moving average, and volume with synchronized pan and zoom."
       actions={
         <div className="header-select-box">
-          <Field label="Equity">
+          <Field label="Equity" htmlFor="fiftytwo-stock-select">
             <SearchableSelect
+              id="fiftytwo-stock-select"
               options={PREDICTION_STOCK_OPTIONS}
               value={stock}
               onChange={setStock}
@@ -25,7 +24,7 @@ const FiftyTwoWeekDashboard = ({ stock, setStock }) => (
       }
     />
 
-    <FiftyTwoWeekAnalysisChart stockName={stock} />
+    <FiftyTwoWeekAnalysisChart stockName={stock} onQuickSelectStock={setStock} />
   </div>
 );
 

@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
-import { BrandMark, Callout, Field, Icon, NvidiaMark, Spinner } from '../../components/common/ui';
+import { Callout, Field, Icon, NvidiaMark, Spinner } from '../../components/common/ui';
+import AuthDossier from './AuthDossier';
 
-const CONFIG_HIGHLIGHTS = [
+const CONFIG_SPECS = [
   {
-    icon: 'dns',
-    title: 'Local LLM Primary Routing',
-    detail: 'Every AI request checks your local LLM server first for zero-latency private inference.',
+    term: 'Primary Route',
+    detail: 'Every TrendAI and FinTeach request checks your local LM Studio server first for private zero-latency inference.',
   },
   {
-    icon: 'cloud_sync',
-    title: 'Automatic NVIDIA NIM failover (Nemotron 550B)',
-    detail: 'When your local LLM is offline, requests seamlessly route to nvidia/nemotron-3-ultra-550b-a55b.',
+    term: 'Cloud Failover',
+    detail: 'When local inference is offline, requests automatically fail over to nvidia/nemotron-3-ultra-550b-a55b.',
   },
   {
-    icon: 'enhanced_encryption',
-    title: 'Encrypted & tied to your account',
-    detail: 'Stored with per-user AES-256-GCM encryption so future logins jump straight into the workspace.',
+    term: 'Key Vault',
+    detail: 'API keys are encrypted with per-account AES-256-GCM so subsequent logins enter the workspace directly.',
   },
 ];
 
@@ -29,7 +27,7 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
     e.preventDefault();
     const trimmed = apiKey.trim();
     if (trimmed.length < 20 || /\s/.test(trimmed)) {
-      setError('Enter a valid NVIDIA API key (20-256 characters, no spaces).');
+      setError('Enter a valid NVIDIA API key (20–256 characters, no spaces).');
       return;
     }
 
@@ -50,46 +48,21 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
 
   return (
     <div className="auth-layout">
-      <section className="auth-intro">
-        <div className="eyebrow">
-          <span className="eyebrow__icon">
-            <Icon name="hub" fill size={15} />
-          </span>
-          <span>Hybrid LLM Routing</span>
-        </div>
-        <div className="auth-brand-hero">
-          <div className="auth-brand-hero__logo">
-            <BrandMark size={200} />
-          </div>
-        </div>
-        <p className="auth-intro__lead">
-          Configure an optional NVIDIA API key for cloud failover whenever your local LLM is offline.
-        </p>
-
-        <ul className="auth-highlights">
-          {CONFIG_HIGHLIGHTS.map((item) => (
-            <li key={item.title} className="auth-highlight">
-              <span className="icon-tile icon-tile--primary">
-                <Icon name={item.icon} size={18} />
-              </span>
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <AuthDossier
+        headline="Hybrid LLM routing with encrypted cloud failover."
+        lead="Configure an optional NVIDIA NIM API key so TrendAI, FinTeach, and the Investment Engine stay online whenever your local LM Studio instance is stopped."
+        specs={CONFIG_SPECS}
+      />
 
       <section className="card auth-card llm-auth-card" aria-label="NVIDIA LLM Configuration">
         <div className="llm-auth-card__brand">
           <span className="llm-auth-card__logo-badge">
-            <NvidiaMark size={32} />
+            <NvidiaMark size={28} />
           </span>
           <span className={`badge ${llmSettings?.lm_studio_available ? 'badge--up' : 'badge--neutral'}`}>
             <span
               className={`llm-status-dot ${
-                llmSettings?.lm_studio_available ? 'is-green' : 'is-muted'
+                llmSettings?.lm_studio_available ? 'is-online' : 'is-muted'
               }`}
             />
             {llmSettings?.lm_studio_available ? 'Local LLM Online' : 'LM Studio Offline'}
@@ -115,7 +88,7 @@ const LlmConfigCard = ({ user, llmSettings, onSaveKey, onSkip }) => {
               <input
                 type={showKey ? 'text' : 'password'}
                 id="onboarding-nvidia-key"
-                className="input input--with-icon input--with-action"
+                className="input input--with-icon input--with-action mono-num"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 autoComplete="off"

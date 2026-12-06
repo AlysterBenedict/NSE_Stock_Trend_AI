@@ -220,6 +220,7 @@ const TechnicalPriceChart = ({ stockName }) => {
               <button
                 type="button"
                 className={`segmented__btn${layoutMode === 'stacked' ? ' active' : ''}`}
+                aria-pressed={layoutMode === 'stacked'}
                 onClick={() => setLayoutMode('stacked')}
                 title="Align time axes vertically"
               >
@@ -229,6 +230,7 @@ const TechnicalPriceChart = ({ stockName }) => {
               <button
                 type="button"
                 className={`segmented__btn${layoutMode === 'split' ? ' active' : ''}`}
+                aria-pressed={layoutMode === 'split'}
                 onClick={() => setLayoutMode('split')}
                 title="Show side by side"
               >

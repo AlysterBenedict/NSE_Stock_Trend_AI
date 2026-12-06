@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useMarketData } from '../../context/MarketDataContext';
 import { useWatchlist } from '../../context/WatchlistContext';
 import { formatPrice, formatSigned } from '../../utils/formatters';
@@ -7,14 +7,27 @@ import { Badge, ChangeBadge, EmptyState, Icon } from './ui';
 const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
   const { items, removeWatch, setPriceAlert } = useWatchlist();
   const { marketData, loading: refreshing } = useMarketData();
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    if (isOpen) {
+      previousFocusRef.current = document.activeElement;
+      const timer = setTimeout(() => closeBtnRef.current?.focus(), 10);
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+    if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
+    }
+    return undefined;
   }, [isOpen, onClose]);
 
   const quotesMap = useMemo(() => {
@@ -46,12 +59,13 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
         <header className="watchlist-drawer__head">
           <div>
             <h3>Watchlist &amp; Price Alerts</h3>
-            <span>
+            <span className="mono-num">
               {items.length} tracked {items.length === 1 ? 'equity' : 'equities'}
               {refreshing ? ' · syncing quotes...' : ''}
             </span>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             className="icon-btn"
             onClick={onClose}
@@ -81,6 +95,7 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                   Number.isFinite(spot) &&
                   item.alertBelow !== null &&
                   spot <= Number(item.alertBelow);
+                const slug = item.symbol.replace(/[^a-zA-Z0-9]/g, '-');
 
                 return (
                   <div
@@ -90,16 +105,16 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                     <div className="watchlist-card__top">
                       <div>
                         <strong>{item.name}</strong>
-                        <span>{item.symbol}</span>
+                        <span className="mono-num">{item.symbol}</span>
                       </div>
                       <div className="watchlist-card__quote">
                         {spot !== null ? (
                           <>
-                            <strong>₹{formatPrice(spot)}</strong>
+                            <strong className="mono-num">₹{formatPrice(spot)}</strong>
                             <ChangeBadge value={quote.pChange} />
                           </>
                         ) : (
-                          <span className="muted-text">Quote unavailable</span>
+                          <span className="watchlist-card__unavailable">Quote unavailable</span>
                         )}
                       </div>
                     </div>
@@ -108,23 +123,24 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                       <div className="watchlist-card__alerts">
                         {hitAbove && (
                           <Badge tone="up" icon="notifications_active">
-                            Breakout Triggered &gt;= ₹{formatPrice(item.alertAbove)}
+                            Breakout &gt;= ₹{formatPrice(item.alertAbove)}
                           </Badge>
                         )}
                         {hitBelow && (
                           <Badge tone="down" icon="notifications_active">
-                            Support Triggered &lt;= ₹{formatPrice(item.alertBelow)}
+                            Support &lt;= ₹{formatPrice(item.alertBelow)}
                           </Badge>
                         )}
                       </div>
                     )}
 
                     <div className="watchlist-alert-inputs">
-                      <label>
+                      <label htmlFor={`wl-above-${slug}`}>
                         <span>Alert Above (₹)</span>
                         <input
+                          id={`wl-above-${slug}`}
                           type="number"
-                          className="input"
+                          className="input mono-num"
                           placeholder="Optional"
                           value={item.alertAbove ?? ''}
                           onChange={(e) =>
@@ -135,11 +151,12 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                           }
                         />
                       </label>
-                      <label>
+                      <label htmlFor={`wl-below-${slug}`}>
                         <span>Alert Below (₹)</span>
                         <input
+                          id={`wl-below-${slug}`}
                           type="number"
-                          className="input"
+                          className="input mono-num"
                           placeholder="Optional"
                           value={item.alertBelow ?? ''}
                           onChange={(e) =>
@@ -165,7 +182,7 @@ const WatchlistDrawer = ({ isOpen, onClose, onJumpToForecast }) => {
                         <span>Forecast</span>
                       </button>
                       {quote && (
-                        <span className="watchlist-card__delta">
+                        <span className="watchlist-card__delta mono-num">
                           Today: {formatSigned(quote.change)} ₹
                         </span>
                       )}

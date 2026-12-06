@@ -1,22 +1,20 @@
 import React, { useState } from 'react';
-import { BrandMark, Callout, Field, Icon, Spinner } from '../../components/common/ui';
+import { Callout, Field, Icon, Spinner } from '../../components/common/ui';
 import { auth, createUserWithEmailAndPassword } from '../../services/firebaseAuth';
+import AuthDossier from './AuthDossier';
 
-const HIGHLIGHTS = [
+const SPECS = [
   {
-    icon: 'storefront',
-    title: '50+ tracked NSE constituents',
-    detail: 'Live price cards, sector filtering, intraday breadth, and company fundamentals.',
+    term: 'NSE 100 Coverage',
+    detail: 'Live constituent quotes, intraday breadth, sector rotation quadrants, and company fundamentals.',
   },
   {
-    icon: 'compare_arrows',
-    title: 'Dual-model benchmark comparisons',
-    detail: 'Evaluate model consensus, confidence bounds, and out-of-sample validation metrics.',
+    term: 'Model Benchmarks',
+    detail: 'Evaluate out-of-sample directional accuracy, MAPE, Rank IC, and calibrated 90% confidence intervals.',
   },
   {
-    icon: 'school',
-    title: 'Integrated FinTeach & TrendAI',
-    detail: 'Ask follow-up questions on stock dynamics or brush up on financial concepts anytime.',
+    term: 'Integrated AI',
+    detail: 'Context-aware TrendAI market research drawer and persistent FinTeach curriculum.',
   },
 ];
 
@@ -24,6 +22,8 @@ const SignupPage = ({ toggleForm }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -59,37 +59,11 @@ const SignupPage = ({ toggleForm }) => {
 
   return (
     <div className="auth-layout">
-      <section className="auth-intro">
-        <div className="eyebrow">
-          <span className="eyebrow__icon">
-            <Icon name="auto_awesome" fill size={15} />
-          </span>
-          <span>Create Your Workspace</span>
-        </div>
-        <div className="auth-brand-hero">
-          <div className="auth-brand-hero__logo">
-            <BrandMark size={200} />
-          </div>
-        </div>
-        <p className="auth-intro__lead">
-          Set up your NeuroStock account to run ensemble forecasts, screen NSE bluechips, and analyze portfolio risk
-          distributions.
-        </p>
-
-        <ul className="auth-highlights">
-          {HIGHLIGHTS.map((item) => (
-            <li key={item.title} className="auth-highlight">
-              <span className="icon-tile icon-tile--primary">
-                <Icon name={item.icon} size={18} />
-              </span>
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <AuthDossier
+        headline="Create your quantitative NSE research workspace."
+        lead="Set up your NeuroStock account to run multi-horizon forecasts, screen cross-sectional alpha across NSE 100 equities, and simulate portfolio stress scenarios."
+        specs={SPECS}
+      />
 
       <section className="card auth-card">
         <div className="auth-card__header">
@@ -118,9 +92,9 @@ const SignupPage = ({ toggleForm }) => {
             <div className="input-shell">
               <Icon name="lock" size={18} className="input-shell__icon" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 id="signup-password"
-                className="input input--with-icon"
+                className="input input--with-icon input--with-action"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -128,6 +102,14 @@ const SignupPage = ({ toggleForm }) => {
                 autoComplete="new-password"
                 placeholder="Create a strong password"
               />
+              <button
+                type="button"
+                className="input-shell__toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                <Icon name={showPassword ? 'visibility_off' : 'visibility'} size={18} />
+              </button>
             </div>
           </Field>
 
@@ -135,15 +117,23 @@ const SignupPage = ({ toggleForm }) => {
             <div className="input-shell">
               <Icon name="verified_user" size={18} className="input-shell__icon" />
               <input
-                type="password"
+                type={showConfirm ? 'text' : 'password'}
                 id="confirm-password"
-                className="input input--with-icon"
+                className="input input--with-icon input--with-action"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 autoComplete="new-password"
                 placeholder="Re-enter your password"
               />
+              <button
+                type="button"
+                className="input-shell__toggle"
+                onClick={() => setShowConfirm((prev) => !prev)}
+                aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
+              >
+                <Icon name={showConfirm ? 'visibility_off' : 'visibility'} size={18} />
+              </button>
             </div>
           </Field>
 

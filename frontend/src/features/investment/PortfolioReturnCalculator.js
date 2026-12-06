@@ -305,15 +305,14 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Stochastic Wealth & Portfolio Optimization"
-        icon="account_balance_wallet"
         title="AI Portfolio Projector"
-        description="Simulate 10,000 GARCH(1,1)-t paths on a single equity or optimize a correlated 2-10 NSE basket with Efficient Frontier & stress testing."
+        description="Simulate 10,000 GARCH(1,1)-t paths on a single equity or optimize a correlated 2–10 NSE basket with Efficient Frontier & stress testing."
         actions={
           <div className="segmented" role="group" aria-label="Portfolio mode">
             <button
               type="button"
               className={`segmented__btn${labMode === 'single' ? ' active' : ''}`}
+              aria-pressed={labMode === 'single'}
               onClick={() => setLabMode('single')}
             >
               Single-Stock Simulator
@@ -321,6 +320,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
             <button
               type="button"
               className={`segmented__btn${labMode === 'multi' ? ' active' : ''}`}
+              aria-pressed={labMode === 'multi'}
               onClick={() => setLabMode('multi')}
             >
               Multi-Stock AI Optimizer
@@ -341,8 +341,9 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
 
             <div className="form-stack">
               {labMode === 'single' ? (
-                <Field label="Core Equity" hint="NSE">
+                <Field label="Core Equity" hint="NSE" htmlFor="portfolio-stock-select">
                   <SearchableSelect
+                    id="portfolio-stock-select"
                     options={PREDICTION_STOCK_OPTIONS}
                     onChange={setStock}
                     placeholder="Select stock..."
@@ -351,8 +352,9 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 </Field>
               ) : (
                 <>
-                  <Field label="NSE Stock Basket (2–10)" hint={`${basket.length}/10 selected`}>
+                  <Field label="NSE Stock Basket (2–10)" hint={`${basket.length}/10 selected`} htmlFor="portfolio-basket-select">
                     <SearchableSelect
+                      id="portfolio-basket-select"
                       options={PREDICTION_STOCK_OPTIONS.filter((o) => !basket.includes(o.value))}
                       onChange={handleAddBasketStock}
                       placeholder="Add equity to basket..."
@@ -378,7 +380,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                       onClick={handleLoadTopAiPicks}
                       disabled={loadingTopPicks}
                     >
-                      {loadingTopPicks ? <Spinner size="sm" /> : <Icon name="auto_awesome" size={15} />}
+                      {loadingTopPicks ? <Spinner size="sm" /> : <Icon name="radar" size={15} />}
                       <span>Load Top 5 AI Alpha Picks</span>
                     </button>
                   </Field>
@@ -406,6 +408,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                             <span>{nm}</span>
                             <input
                               type="range"
+                              aria-label={`${nm} allocation weight`}
                               min="5"
                               max="100"
                               value={Number(customSliders[nm] ?? 20)}
@@ -413,7 +416,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                                 setCustomSliders((prev) => ({ ...prev, [nm]: Number(e.target.value) }))
                               }
                             />
-                            <strong>{Number(customSliders[nm] ?? 20)}</strong>
+                            <strong className="mono-num">{Number(customSliders[nm] ?? 20)}</strong>
                           </div>
                         ))}
                       </div>
@@ -489,9 +492,7 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
           </Card>
 
           <Card className="note-card">
-            <span className="icon-tile icon-tile--primary">
-              <Icon name="calculate" size={18} />
-            </span>
+            <Icon name="calculate" size={18} className="note-card__icon" />
             <div>
               <h4 className="note-card__title">
                 {labMode === 'single' ? 'Monte Carlo Calibration' : 'Cholesky-Correlated GARCH'}
@@ -512,7 +513,20 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                 icon="stacked_line_chart"
                 title="Ready to Simulate Wealth Cone"
                 description="Select an NSE stock, principal capital, and target date on the left to generate a 10,000-path probabilistic portfolio forecast."
-              />
+              >
+                <div className="quick-pick-row" role="group" aria-label="Quick select NSE equity">
+                  {['Infosys', 'HDFC Bank', 'Reliance', 'TCS'].map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className="preset-chip"
+                      onClick={() => setStock(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              </EmptyState>
             </Card>
           )}
 
@@ -529,45 +543,45 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
           {labMode === 'single' && result && (
             <div className="page-stack">
               <div className="kpi-grid kpi-grid--3">
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Median Value (P50)</span>
                     <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
-                  <div className="kpi-card__value">{formatINR(result.final_value, 0)}</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{formatINR(result.final_value, 0)}</div>
+                  <div className="kpi-card__foot mono-num">
                     <ChangeBadge value={result.roi} />
                     <span>P(Profit): {result.probability_of_profit}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Annualized Return (CAGR)</span>
                     <Icon name="auto_graph" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
-                  <div className="kpi-card__value">{result.cagr}%</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{result.cagr}%</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>
                       P10–P90: {formatINR(result.p10_value, 0)} – {formatINR(result.p90_value, 0)}
                     </span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Risk &amp; Ratios</span>
                     <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
                   <div className="kpi-card__tag-row">
                     <Badge tone={riskTone(result.risk_score)}>{result.risk_score}</Badge>
-                    <span className="kpi-card__sharpe">Sharpe {result.sharpe_ratio}</span>
+                    <span className="kpi-card__sharpe mono-num">Sharpe {result.sharpe_ratio}</span>
                   </div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__foot mono-num">
                     <span>Vol: {result.risk_value}%</span>
                     <span>95% VaR: {formatINR(result.var_95, 0)}</span>
                   </div>
-                </Card>
+                </div>
               </div>
 
               <Card>
@@ -648,51 +662,51 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
           {labMode === 'multi' && optResult && (
             <div className="page-stack">
               <div className="kpi-grid kpi-grid--4">
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Median Value (P50)</span>
                     <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
-                  <div className="kpi-card__value">{formatINR(optResult.final_value, 0)}</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{formatINR(optResult.final_value, 0)}</div>
+                  <div className="kpi-card__foot mono-num">
                     <ChangeBadge value={optResult.roi} />
                     <span>P(Profit): {optResult.probability_of_profit}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Expected CAGR</span>
                     <Icon name="auto_graph" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
-                  <div className="kpi-card__value">{optResult.cagr}%</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{optResult.cagr}%</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>Sharpe {optResult.sharpe_ratio}</span>
                     <span>Beta {optResult.portfolio_beta}</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Portfolio Risk</span>
                     <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
-                  <div className="kpi-card__value">{optResult.portfolio_vol_pct}%</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{optResult.portfolio_vol_pct}%</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>Vol Saved: {optResult.diversification_benefit_pct}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>95% VaR / CVaR</span>
                     <Icon name="warning" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
-                  <div className="kpi-card__value">{formatINR(optResult.var_95, 0)}</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{formatINR(optResult.var_95, 0)}</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>CVaR: {formatINR(optResult.cvar_95, 0)}</span>
                   </div>
-                </Card>
+                </div>
               </div>
 
               <Card>
@@ -730,30 +744,30 @@ const PortfolioReturnCalculator = ({ seedStocks = null }) => {
                       <tr>
                         <th>Equity</th>
                         <th>Sector</th>
-                        <th className="num">Weight</th>
-                        <th className="num">Allocated (₹)</th>
-                        <th className="num">Exp. Return</th>
-                        <th className="num">Ann. Vol</th>
-                        <th className="num">Risk Share</th>
+                        <th className="col-num">Weight</th>
+                        <th className="col-num">Allocated (₹)</th>
+                        <th className="col-num">Exp. Return</th>
+                        <th className="col-num">Ann. Vol</th>
+                        <th className="col-num">Risk Share</th>
                       </tr>
                     </thead>
                     <tbody>
                       {optResult.allocations.map((row) => (
                         <tr key={row.ticker}>
                           <td>
-                            <div className="table-symbol">
-                              <strong>{row.name}</strong>
-                              <span>{row.ticker.split('.')[0]}</span>
+                            <div className="table-stock">
+                              <strong className="table-stock__name">{row.name}</strong>
+                              <span className="table-stock__ticker mono-num">{row.ticker.split('.')[0]}</span>
                             </div>
                           </td>
                           <td>{row.sector}</td>
-                          <td className="num"><strong>{row.weight_pct}%</strong></td>
-                          <td className="num">{formatINR(row.allocated_inr, 0)}</td>
-                          <td className="num">
+                          <td className="col-num mono-num"><strong>{row.weight_pct}%</strong></td>
+                          <td className="col-num mono-num">{formatINR(row.allocated_inr, 0)}</td>
+                          <td className="col-num">
                             <ChangeBadge value={row.expected_return_pct} />
                           </td>
-                          <td className="num">{row.ann_vol_pct}%</td>
-                          <td className="num">{row.risk_contribution_pct}%</td>
+                          <td className="col-num mono-num">{row.ann_vol_pct}%</td>
+                          <td className="col-num mono-num">{row.risk_contribution_pct}%</td>
                         </tr>
                       ))}
                     </tbody>

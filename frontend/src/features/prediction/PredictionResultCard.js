@@ -5,7 +5,15 @@ import { formatPrice, formatSigned } from '../../utils/formatters';
 import ForecastXRayPanel from './ForecastXRayPanel';
 import PredictionTrendChart from './PredictionTrendChart';
 
-const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = null }) => {
+const QUICK_STOCKS = ['Infosys', 'HDFC Bank', 'Reliance', 'TCS'];
+
+const PredictionResultCard = ({
+  result,
+  error,
+  isLoading = false,
+  slotLabel = null,
+  onQuickSelectStock = null,
+}) => {
   if (isLoading) {
     return (
       <Card className="result-card result-card--state">
@@ -31,7 +39,22 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
           icon="query_stats"
           title={slotLabel ? `${slotLabel} Ready` : 'Ready to Forecast'}
           description="Choose a stock, forecasting algorithm, and target date, then run the prediction to inspect the projected closing price and 90% interval."
-        />
+        >
+          {onQuickSelectStock && (
+            <div className="quick-pick-row" role="group" aria-label="Quick select NSE equity">
+              {QUICK_STOCKS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className="preset-chip"
+                  onClick={() => onQuickSelectStock(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+        </EmptyState>
       </Card>
     );
   }
@@ -79,7 +102,7 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
 
         <div className="result-card__actions">
           <Badge tone="neutral" icon="calendar_today">
-            Target {futureDate}
+            Target <span className="mono-num">{futureDate}</span>
           </Badge>
           <button
             type="button"
@@ -112,11 +135,11 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
         <div className="forecast-hero__primary">
           <span className="forecast-hero__eyebrow">Projected Close · {stockName}</span>
           <div className="forecast-hero__value-row">
-            <span className="forecast-hero__price">₹{formatPrice(predictedPrice)}</span>
+            <span className="forecast-hero__price mono-num">₹{formatPrice(predictedPrice)}</span>
             {deltaPct !== null && <ChangeBadge value={deltaPct} />}
           </div>
           {deltaPrice !== null && (
-            <span className="forecast-hero__sub">
+            <span className="forecast-hero__sub mono-num">
               {formatSigned(deltaPrice)} ₹ vs last close (₹{formatPrice(lastActualPrice)})
             </span>
           )}
@@ -125,7 +148,7 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
         {confidenceInterval && (
           <div className="forecast-hero__band">
             <span className="forecast-hero__eyebrow">90% Confidence Range</span>
-            <span className="forecast-hero__range">
+            <span className="forecast-hero__range mono-num">
               ₹{formatPrice(confidenceInterval.lower)} – ₹{formatPrice(confidenceInterval.upper)}
             </span>
             <span className="forecast-hero__sub">Calibrated residual interval</span>
@@ -139,20 +162,20 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
             <span className="validation-item__label">
               <Icon name="check_circle" size={14} /> Dir. Accuracy
             </span>
-            <span className="validation-item__value">{modelMetrics.directional_accuracy_pct}%</span>
+            <span className="validation-item__value mono-num">{modelMetrics.directional_accuracy_pct}%</span>
           </div>
           <div className="validation-item">
             <span className="validation-item__label">
               <Icon name="straighten" size={14} /> MAPE
             </span>
-            <span className="validation-item__value">{modelMetrics.mape_pct}%</span>
+            <span className="validation-item__value mono-num">{modelMetrics.mape_pct}%</span>
           </div>
           <div className="validation-item">
             <span className="validation-item__label">
               <Icon name="trending_up" size={14} /> Skill vs Naive
             </span>
             <span
-              className={`validation-item__value ${
+              className={`validation-item__value mono-num ${
                 modelMetrics.skill_vs_naive_pct >= 0 ? 'is-up' : 'is-down'
               }`}
             >
@@ -166,7 +189,7 @@ const PredictionResultCard = ({ result, error, isLoading = false, slotLabel = nu
                 <Icon name="equalizer" size={14} /> Rank IC
               </span>
               <span
-                className={`validation-item__value ${modelMetrics.rank_ic >= 0 ? 'is-up' : 'is-down'}`}
+                className={`validation-item__value mono-num ${modelMetrics.rank_ic >= 0 ? 'is-up' : 'is-down'}`}
               >
                 {modelMetrics.rank_ic >= 0 ? '+' : ''}
                 {modelMetrics.rank_ic}

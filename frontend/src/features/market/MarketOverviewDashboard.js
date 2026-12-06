@@ -87,8 +87,6 @@ const MarketOverviewDashboard = () => {
       ) : (
         <>
           <PageHeader
-            eyebrow="NSE Cash Market"
-            icon="storefront"
             title="Market Overview"
             description="Live prices, intraday breadth, and sector breakdown across tracked NSE equities. Select any equity to inspect charts and fundamentals."
             actions={
@@ -110,16 +108,15 @@ const MarketOverviewDashboard = () => {
               <div className="breadth-ribbon__col breadth-ribbon__col--bar">
                 <div className="breadth-bar__head">
                   <span className="breadth-bar__title">
-                    <span className="status-dot" />
                     Market Breadth
                   </span>
-                  <span className="breadth-bar__pct">{summary.advPct}% Advancing</span>
+                  <span className="breadth-bar__pct mono-num">{summary.advPct}% Advancing</span>
                 </div>
                 <div className="breadth-track" role="img" aria-label={`${summary.advancing} advancing, ${summary.declining} declining`}>
                   <div className="breadth-track__up" style={{ width: `${summary.advPct}%` }} />
                   <div className="breadth-track__down" style={{ width: `${100 - summary.advPct}%` }} />
                 </div>
-                <div className="breadth-bar__foot">
+                <div className="breadth-bar__foot mono-num">
                   <span>{summary.advancing} Advancing</span>
                   <span>
                     {summary.declining} Declining
@@ -133,7 +130,7 @@ const MarketOverviewDashboard = () => {
                 className="breadth-ribbon__mover"
                 onClick={() => setSelectedStock(summary.topGainer)}
               >
-                <span className="icon-tile icon-tile--primary">
+                <span className="breadth-mover__dir is-up" aria-hidden="true">
                   <Icon name="trending_up" size={18} />
                 </span>
                 <div className="breadth-mover__text">
@@ -148,7 +145,7 @@ const MarketOverviewDashboard = () => {
                 className="breadth-ribbon__mover"
                 onClick={() => setSelectedStock(summary.topDecliner)}
               >
-                <span className="icon-tile icon-tile--tertiary">
+                <span className="breadth-mover__dir is-down" aria-hidden="true">
                   <Icon name="trending_down" size={18} />
                 </span>
                 <div className="breadth-mover__text">
@@ -163,10 +160,11 @@ const MarketOverviewDashboard = () => {
           <section className="controls-stack">
             <div className="controls-row">
               <div className="search-pill">
-                <Icon name="search" size={19} className="search-pill__icon" />
+                <Icon name="search" size={18} className="search-pill__icon" />
                 <input
                   type="text"
                   className="search-pill__input"
+                  aria-label="Search stocks by name or symbol"
                   placeholder="Search stocks by name or symbol (e.g., Infosys, INFY)..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -189,6 +187,7 @@ const MarketOverviewDashboard = () => {
                     key={opt.id}
                     type="button"
                     className={`segmented__btn${sortBy === opt.id ? ' active' : ''}`}
+                    aria-pressed={sortBy === opt.id}
                     onClick={() => setSortBy(opt.id)}
                   >
                     {opt.label}

@@ -19,13 +19,22 @@ const CommandPalette = ({
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef(null);
+  const optionRefs = useRef([]);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
+      previousFocusRef.current = document.activeElement;
       setQuery('');
       setActiveIdx(0);
-      setTimeout(() => inputRef.current?.focus(), 10);
+      const timer = setTimeout(() => inputRef.current?.focus(), 10);
+      return () => clearTimeout(timer);
     }
+    if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+      previousFocusRef.current.focus();
+      previousFocusRef.current = null;
+    }
+    return undefined;
   }, [isOpen]);
 
   const entries = useMemo(() => {
@@ -92,6 +101,12 @@ const CommandPalette = ({
     setActiveIdx(0);
   }, [query]);
 
+  useEffect(() => {
+    if (isOpen && optionRefs.current[activeIdx]) {
+      optionRefs.current[activeIdx]?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }, [activeIdx, isOpen]);
+
   if (!isOpen) return null;
 
   const executeEntry = (entry) => {
@@ -131,7 +146,7 @@ const CommandPalette = ({
         onKeyDown={handleKeyDown}
       >
         <div className="cmd-input-row">
-          <Icon name="search" size={20} className="cmd-input-row__icon" />
+          <Icon name="search" size={19} className="cmd-input-row__icon" />
           <input
             ref={inputRef}
             type="text"
@@ -141,7 +156,14 @@ const CommandPalette = ({
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Command palette search"
           />
-          <kbd className="cmd-kbd">ESC</kbd>
+          <button
+            type="button"
+            className="cmd-kbd-btn"
+            onClick={onClose}
+            aria-label="Close command palette"
+          >
+            ESC
+          </button>
         </div>
 
         <div className="cmd-results" role="listbox" aria-label="Search results">
@@ -151,6 +173,9 @@ const CommandPalette = ({
             entries.map((item, idx) => (
               <button
                 key={item.id}
+                ref={(el) => {
+                  optionRefs.current[idx] = el;
+                }}
                 type="button"
                 role="option"
                 aria-selected={idx === activeIdx}
@@ -159,7 +184,7 @@ const CommandPalette = ({
                 onClick={() => executeEntry(item)}
               >
                 <span className="cmd-item__left">
-                  <Icon name={item.icon} size={18} />
+                  <Icon name={item.icon} size={17} />
                   <span>
                     <strong>{item.label}</strong>
                     <small>{item.meta}</small>

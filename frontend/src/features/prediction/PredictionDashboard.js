@@ -18,8 +18,6 @@ const PredictionDashboard = ({
 }) => (
   <div className="page-stack">
     <PageHeader
-      eyebrow="Machine Learning Forecast"
-      icon="query_stats"
       title="Price Prediction"
       description="Estimate future closing prices with calibrated 90% confidence ranges, out-of-sample validation metrics, and synchronized technical history."
     />
@@ -39,7 +37,12 @@ const PredictionDashboard = ({
       </div>
 
       <div className="bento-main">
-        <PredictionResultCard result={predictionResult} error={error} isLoading={isLoading} />
+        <PredictionResultCard
+          result={predictionResult}
+          error={error}
+          isLoading={isLoading}
+          onQuickSelectStock={setStock}
+        />
       </div>
     </div>
 

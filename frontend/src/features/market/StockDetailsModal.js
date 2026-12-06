@@ -27,7 +27,7 @@ const MetricItem = ({ label, value, format = null }) => {
   return (
     <div className="metric-tile">
       <span className="metric-tile__label">{label}</span>
-      <span className="metric-tile__value">{displayVal}</span>
+      <span className="metric-tile__value mono-num">{displayVal}</span>
     </div>
   );
 };
@@ -184,16 +184,16 @@ const StockDetailsModal = ({ ticker, name, onBack }) => {
 
           <div className="detail-hero__price-block">
             <span className="detail-hero__price-label">Current Market Price</span>
-            <div className="detail-hero__price">₹{formatPrice(spotPrice)}</div>
+            <div className="detail-hero__price mono-num">₹{formatPrice(spotPrice)}</div>
           </div>
         </div>
 
         {hasRange && (
           <div className="range-bar-card">
             <div className="range-bar__labels">
-              <span>52W Low: ₹{formatPrice(low52)}</span>
+              <span className="mono-num">52W Low: ₹{formatPrice(low52)}</span>
               <span className="range-bar__title">52-Week Range Position ({Math.round(rangePos)}%)</span>
-              <span>52W High: ₹{formatPrice(high52)}</span>
+              <span className="mono-num">52W High: ₹{formatPrice(high52)}</span>
             </div>
             <div className="range-track">
               <div className="range-track__fill" style={{ width: `${rangePos}%` }} />
@@ -247,7 +247,7 @@ const StockDetailsModal = ({ ticker, name, onBack }) => {
       {info.longBusinessSummary && (
         <Card>
           <CardHeader icon="business" iconTone="neutral" title="Company Profile" />
-          <p className="prose-block">{info.longBusinessSummary}</p>
+          <p className="prose-block read-prose">{info.longBusinessSummary}</p>
         </Card>
       )}
     </div>

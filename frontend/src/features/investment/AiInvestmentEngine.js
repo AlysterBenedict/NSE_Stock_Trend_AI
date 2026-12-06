@@ -53,7 +53,7 @@ const EngineChart = ({ trendData, height = 140 }) => {
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
         textColor: colors.text,
-        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+        fontFamily: "'Schibsted Grotesk', -apple-system, 'Segoe UI', sans-serif",
         fontSize: 10,
         attributionLogo: false,
       },
@@ -204,8 +204,6 @@ const AiInvestmentEngine = () => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Multi-Factor NSE 100 Screening"
-        icon="auto_awesome"
         title="AI Investment Engine"
         description="Screens 100 liquid NSE constituents using Stacking Ensemble forecasts, GARCH volatility risk calibration, and FinBERT news sentiment."
         actions={
@@ -291,7 +289,7 @@ const AiInvestmentEngine = () => {
                 onClick={startProcessing}
                 disabled={status === 'PROCESSING'}
               >
-                {status === 'PROCESSING' ? <Spinner size="sm" /> : <Icon name="auto_awesome" size={18} />}
+                {status === 'PROCESSING' ? <Spinner size="sm" /> : <Icon name="radar" size={18} />}
                 <span>
                   {status === 'PROCESSING'
                     ? 'Screening Equities...'
@@ -359,7 +357,7 @@ const AiInvestmentEngine = () => {
           {status === 'IDLE' && (
             <Card className="engine-idle-card">
               <EmptyState
-                icon="auto_awesome"
+                icon="radar"
                 title="Quantitative Equity Screening"
                 description="Specify your principal capital and withdrawal date on the left to evaluate 100 NSE bluechips and rank the top three risk-adjusted candidates."
               />
@@ -368,10 +366,8 @@ const AiInvestmentEngine = () => {
                 {METHODOLOGY_STEPS.map((m) => (
                   <div key={m.step} className="methodology-tile">
                     <div className="methodology-tile__top">
-                      <span className="icon-tile icon-tile--primary">
-                        <Icon name={m.icon} size={18} />
-                      </span>
-                      <span className="methodology-tile__step">{m.step}</span>
+                      <Icon name={m.icon} size={18} className="methodology-tile__icon" />
+                      <span className="methodology-tile__step mono-num">Step {Number(m.step)}</span>
                     </div>
                     <h4>{m.title}</h4>
                     <p>{m.detail}</p>
@@ -387,7 +383,6 @@ const AiInvestmentEngine = () => {
                 <span className="processing-hero__orb">
                   <Spinner size="lg" />
                 </span>
-                <span className="eyebrow-inline">Live Multi-Factor Scoring</span>
                 <h2 className="processing-hero__stock">{currentStock}</h2>
                 <p className="processing-hero__copy">
                   Evaluating Stacking Ensemble return projections, GARCH volatility risk, and FinBERT headline
@@ -396,7 +391,7 @@ const AiInvestmentEngine = () => {
                 <div className="processing-hero__bar">
                   <div className="processing-hero__fill" style={{ width: `${progressPct}%` }} />
                 </div>
-                <span className="processing-hero__pct">{progressPct}% Complete</span>
+                <span className="processing-hero__pct mono-num">{progressPct}% Complete</span>
               </div>
             </Card>
           )}
@@ -419,11 +414,10 @@ const AiInvestmentEngine = () => {
             <div className="page-stack">
               <div className="section-bar">
                 <div>
-                  <span className="eyebrow-inline">Ensemble Selection</span>
                   <h2 className="section-bar__title">Top 3 Investment Picks</h2>
                 </div>
                 <Badge tone="primary" icon="verified">
-                  Principal {formatINR(parseFloat(principal) || 0, 0)}
+                  Principal <span className="mono-num">{formatINR(parseFloat(principal) || 0, 0)}</span>
                 </Badge>
               </div>
 
@@ -433,14 +427,14 @@ const AiInvestmentEngine = () => {
                     <div className="pick-card__head">
                       <div>
                         <h3 className="pick-card__name">{stock.name}</h3>
-                        <span className="pick-card__ticker">{stock.ticker}</span>
+                        <span className="pick-card__ticker mono-num">{stock.ticker}</span>
                       </div>
-                      <span className={`rank-badge rank-badge--${index + 1}`}>Rank #{index + 1}</span>
+                      <span className={`rank-badge rank-badge--${index + 1} mono-num`}>Rank #{index + 1}</span>
                     </div>
 
                     <div className="pick-card__total">
                       <span className="pick-card__total-label">Est. Total Value</span>
-                      <span className="pick-card__total-val">{calculateTotal(stock.profit_pct)}</span>
+                      <span className="pick-card__total-val mono-num">{calculateTotal(stock.profit_pct)}</span>
                     </div>
 
                     <dl className="pick-metrics">
@@ -453,16 +447,16 @@ const AiInvestmentEngine = () => {
                       {stock.alpha_score !== undefined && (
                         <div className="pick-metrics__row">
                           <dt>Alpha Score</dt>
-                          <dd className="pick-metrics__strong">{stock.alpha_score} / 100</dd>
+                          <dd className="pick-metrics__strong mono-num">{stock.alpha_score} / 100</dd>
                         </div>
                       )}
                       <div className="pick-metrics__row">
                         <dt>Model Consensus</dt>
-                        <dd>{stock.consensus_score ?? Math.round(100 - stock.volatility)}%</dd>
+                        <dd className="mono-num">{stock.consensus_score ?? Math.round(100 - stock.volatility)}%</dd>
                       </div>
                       <div className="pick-metrics__row">
                         <dt>Ann. Volatility</dt>
-                        <dd>{stock.volatility}%</dd>
+                        <dd className="mono-num">{stock.volatility}%</dd>
                       </div>
                       <div className="pick-metrics__row">
                         <dt>FinBERT Sentiment</dt>
@@ -474,7 +468,7 @@ const AiInvestmentEngine = () => {
                       </div>
                       <div className="pick-metrics__row">
                         <dt>NSE Rank</dt>
-                        <dd>#{stock.nse_rank}</dd>
+                        <dd className="mono-num">#{stock.nse_rank}</dd>
                       </div>
                     </dl>
 
@@ -489,11 +483,10 @@ const AiInvestmentEngine = () => {
                 <CardHeader
                   icon="psychology"
                   iconTone="primary"
-                  eyebrow="Quantitative Synthesis"
                   title="AI Investment Verdict"
                   subtitle="Cross-sectional rationale based on return, volatility, and sentiment scores"
                 />
-                <div className="markdown-body">
+                <div className="markdown-body read-prose">
                   <SafeMarkdown>{results.ai_advice}</SafeMarkdown>
                 </div>
               </Card>

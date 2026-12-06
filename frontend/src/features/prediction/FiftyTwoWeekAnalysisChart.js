@@ -8,7 +8,9 @@ import { getHistoricalData } from '../../services/apiClient';
 import { applyChartTheme, bindResponsiveCharts, getChartColors, getLightChartOptions } from '../../utils/chartHelpers';
 import { formatPrice, formatSigned, isCancelledError } from '../../utils/formatters';
 
-const FiftyTwoWeekAnalysisChart = ({ stockName }) => {
+const QUICK_STOCKS = ['Infosys', 'TCS', 'HDFC Bank', 'Reliance'];
+
+const FiftyTwoWeekAnalysisChart = ({ stockName, onQuickSelectStock = null }) => {
   const chartContainerRef1 = useRef();
   const chartContainerRef2 = useRef();
   const chartContainerRef3 = useRef();
@@ -215,7 +217,22 @@ const FiftyTwoWeekAnalysisChart = ({ stockName }) => {
           icon="candlestick_chart"
           title="Ready to Inspect Trailing 252 Sessions"
           description="Choose an NSE stock from the selector above to inspect trailing 252-session price extremes, OHLC candlesticks, 50-day moving average, and volume."
-        />
+        >
+          {onQuickSelectStock && (
+            <div className="quick-pick-row" role="group" aria-label="Quick select NSE equity">
+              {QUICK_STOCKS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className="preset-chip"
+                  onClick={() => onQuickSelectStock(name)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+        </EmptyState>
       </Card>
     );
   }

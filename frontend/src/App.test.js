@@ -473,3 +473,59 @@ test('displays Local LLM in header pill when both local LM Studio and NVIDIA LLM
   expect(await screen.findByRole('heading', { name: /Market Overview/i })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /LLM Connection Settings: Local LLM \(Online\)/i })).toBeInTheDocument();
 });
+
+test('includes skip-to-workspace link and removes decorative ambient-canvas blobs', async () => {
+  onAuthStateChanged.mockImplementation((_auth, callback) => {
+    callback({ uid: 'u-a11y-1', email: 'a11y@neurostock.ai' });
+    return jest.fn();
+  });
+
+  const { container } = renderApp();
+  expect(await screen.findByRole('heading', { name: /Market Overview/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Skip to workspace/i })).toHaveAttribute('href', '#main-content');
+  expect(container.querySelector('.ambient-canvas')).toBeNull();
+});
+
+test('supports keyboard SearchableSelect navigation, quick-pick chips, and sortable table aria-sort', async () => {
+  onAuthStateChanged.mockImplementation((_auth, callback) => {
+    callback({ uid: 'u-kbd-1', email: 'kbd@neurostock.ai' });
+    return jest.fn();
+  });
+
+  renderApp();
+  expect(await screen.findByRole('heading', { name: /Market Overview/i })).toBeInTheDocument();
+
+  // Sortable table button + aria-sort in Positions
+  fireEvent.click(screen.getByRole('tab', { name: /Positions/i }));
+  expect(await screen.findByRole('heading', { name: /Market Positions/i })).toBeInTheDocument();
+  const priceSortBtn = screen.getByRole('button', { name: /Current Price/i });
+  const priceTh = priceSortBtn.closest('th');
+  expect(priceTh).toHaveAttribute('aria-sort', 'none');
+  fireEvent.click(priceSortBtn);
+  expect(priceTh).toHaveAttribute('aria-sort', 'descending');
+  fireEvent.click(priceSortBtn);
+  expect(priceTh).toHaveAttribute('aria-sort', 'ascending');
+
+  // Prediction tab: quick-pick chip + SearchableSelect keyboard navigation
+  fireEvent.click(screen.getByRole('tab', { name: /Prediction/i }));
+  expect(await screen.findByRole('heading', { name: /Price Prediction/i })).toBeInTheDocument();
+
+  const quickPickGroup = screen.getByRole('group', { name: /Quick select NSE equity/i });
+  expect(quickPickGroup).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Infosys' }));
+
+  const stockCombobox = screen.getByRole('combobox', { name: /^Equity$/i });
+  expect(stockCombobox).toHaveValue('Infosys (INFY.NS)');
+
+  // SearchableSelect keyboard ArrowDown + Enter + Escape
+  fireEvent.change(stockCombobox, { target: { value: 'TCS' } });
+  expect(stockCombobox).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.keyDown(stockCombobox, { key: 'ArrowDown' });
+  fireEvent.keyDown(stockCombobox, { key: 'Enter' });
+  expect(stockCombobox).toHaveAttribute('aria-expanded', 'false');
+
+  fireEvent.click(stockCombobox);
+  expect(stockCombobox).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.keyDown(stockCombobox, { key: 'Escape' });
+  expect(stockCombobox).toHaveAttribute('aria-expanded', 'false');
+});

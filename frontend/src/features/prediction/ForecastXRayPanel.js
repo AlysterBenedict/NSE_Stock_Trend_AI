@@ -35,9 +35,7 @@ const ForecastXRayPanel = ({ explainability }) => {
     <div className="xray-shell">
       <div className="xray-header">
         <div className="xray-header__title">
-          <span className="icon-tile icon-tile--primary">
-            <Icon name="psychology" size={18} />
-          </span>
+          <Icon name="psychology" size={20} className="xray-header__icon" />
           <div>
             <h4>Explainable AI Forecast X-Ray</h4>
             <p>
@@ -69,7 +67,7 @@ const ForecastXRayPanel = ({ explainability }) => {
                   <div key={vote.algorithm} className="vote-row">
                     <div className="vote-row__label">
                       <strong>{vote.algorithm}</strong>
-                      <span>w={Math.round((vote.weight || 0) * 100)}%</span>
+                      <span className="mono-num">w={Math.round((vote.weight || 0) * 100)}%</span>
                     </div>
                     <div className="vote-row__track">
                       <div
@@ -77,7 +75,7 @@ const ForecastXRayPanel = ({ explainability }) => {
                         style={{ width: `${widthPct}%` }}
                       />
                     </div>
-                    <span className={`vote-row__val is-${tone}`}>
+                    <span className={`vote-row__val mono-num is-${tone}`}>
                       {pct >= 0 ? '+' : ''}
                       {pct.toFixed(2)}%
                     </span>
@@ -112,7 +110,7 @@ const ForecastXRayPanel = ({ explainability }) => {
                           style={{ width: `${widthPct}%` }}
                         />
                       </div>
-                      <span className={`driver-row__val is-${tone}`}>
+                      <span className={`driver-row__val mono-num is-${tone}`}>
                         {imp >= 0 ? '+' : ''}
                         {imp.toFixed(2)}%
                       </span>
@@ -139,11 +137,11 @@ const ForecastXRayPanel = ({ explainability }) => {
               return (
                 <div key={pt.horizon} className={`term-tile${isActive ? ' is-active' : ''}`}>
                   <div className="term-tile__head">
-                    <span className="term-tile__horizon">{pt.label}</span>
-                    <span className={`term-tile__ret is-${tone}`}>{formatSigned(ret)}%</span>
+                    <span className="term-tile__horizon mono-num">{pt.label}</span>
+                    <span className={`term-tile__ret mono-num is-${tone}`}>{formatSigned(ret)}%</span>
                   </div>
-                  <div className="term-tile__price">₹{formatPrice(pt.predicted_price)}</div>
-                  <div className="term-tile__band">
+                  <div className="term-tile__price mono-num">₹{formatPrice(pt.predicted_price)}</div>
+                  <div className="term-tile__band mono-num">
                     ₹{formatPrice(pt.lower_price)} – ₹{formatPrice(pt.upper_price)}
                   </div>
                 </div>

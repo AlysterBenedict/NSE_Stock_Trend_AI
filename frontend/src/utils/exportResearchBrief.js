@@ -3,14 +3,15 @@
  */
 
 const PRINT_STYLES = `
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #102a43; padding: 32px; max-width: 820px; margin: 0 auto; line-height: 1.5; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: #627d98; font-size: 12px; margin-bottom: 24px; }
-  section { margin-bottom: 20px; }
-  h2 { font-size: 15px; margin: 0 0 8px; border-bottom: 1px solid #d9e2ec; padding-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-  th, td { border: 1px solid #d9e2ec; padding: 6px 10px; text-align: left; }
-  th { background: #f0f4f8; }
+  body { font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #121c2c; background: #ffffff; padding: 36px 40px; max-width: 820px; margin: 0 auto; line-height: 1.55; font-variant-numeric: tabular-nums; }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; color: #121c2c; }
+  .meta { color: #59615b; font-size: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #d9e3f9; }
+  section { margin-bottom: 22px; }
+  h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #456150; margin: 0 0 10px; border-bottom: 1px solid #e7eeff; padding-bottom: 5px; }
+  p { margin: 6px 0; font-size: 13.5px; color: #121c2c; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid #e7eeff; padding: 7px 10px; text-align: left; }
+  th { background: #f0f3ff; color: #424843; font-weight: 600; }
 `;
 
 const downloadMarkdownFile = (filename, content) => {

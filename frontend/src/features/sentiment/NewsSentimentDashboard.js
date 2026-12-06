@@ -17,6 +17,8 @@ import { getStockSentiment } from '../../services/apiClient';
 import { formatUnixOrIsoDate, isCancelledError } from '../../utils/formatters';
 import { isSafeHttpUrl } from '../../utils/urlSafety';
 
+const QUICK_STOCKS = ['Infosys', 'HDFC Bank', 'Reliance', 'TCS'];
+
 const scoreTone = (score) => {
   if (score >= 65) return 'up';
   if (score >= 40) return 'secondary';
@@ -54,11 +56,11 @@ const SentimentGauge = ({ score }) => {
           strokeLinecap="round"
           strokeDasharray={arcLength}
           strokeDashoffset={offset}
-          style={{ transition: 'stroke-dashoffset 600ms cubic-bezier(0.2, 0.7, 0.2, 1)' }}
+          style={{ transition: 'stroke-dashoffset var(--dur-slow) var(--ease-out)' }}
         />
       </svg>
       <div className="sentiment-arc__readout">
-        <span className="sentiment-arc__score" style={{ color: scoreStroke(clamped) }}>
+        <span className="sentiment-arc__score mono-num" style={{ color: scoreStroke(clamped) }}>
           {clamped}
         </span>
         <span className="sentiment-arc__scale">out of 100</span>
@@ -77,8 +79,8 @@ const NewsSentimentDashboard = () => {
 
   useEffect(() => () => abortControllerRef.current?.abort(), []);
 
-  const fetchSentiment = async () => {
-    if (!stock) return;
+  const fetchSentiment = async (targetStock = stock) => {
+    if (!targetStock) return;
     abortControllerRef.current?.abort();
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -88,7 +90,7 @@ const NewsSentimentDashboard = () => {
     setSentimentData(null);
     setHasAnalyzed(true);
     try {
-      const data = await getStockSentiment(stock, controller.signal);
+      const data = await getStockSentiment(targetStock, controller.signal);
       if (controller.signal.aborted) return;
       setSentimentData(data);
     } catch (err) {
@@ -107,8 +109,6 @@ const NewsSentimentDashboard = () => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="FinBERT News Intelligence"
-        icon="newspaper"
         title="Market Sentiment"
         description="Analyze recent financial headlines with FinBERT scoring to gauge bullish, neutral, or bearish narrative momentum."
       />
@@ -116,8 +116,9 @@ const NewsSentimentDashboard = () => {
       <Card className="sentiment-toolbar">
         <div className="sentiment-toolbar__row">
           <div className="sentiment-toolbar__select">
-            <Field label="Equity" hint="NSE">
+            <Field label="Equity" hint="NSE" htmlFor="sentiment-stock-select">
               <SearchableSelect
+                id="sentiment-stock-select"
                 options={SENTIMENT_STOCK_OPTIONS}
                 value={stock}
                 onChange={setStock}
@@ -128,7 +129,7 @@ const NewsSentimentDashboard = () => {
           <button
             type="button"
             className="btn btn--primary"
-            onClick={fetchSentiment}
+            onClick={() => fetchSentiment(stock)}
             disabled={loading || !stock}
           >
             {loading ? <Spinner size="sm" /> : <Icon name="analytics" size={18} />}
@@ -143,7 +144,23 @@ const NewsSentimentDashboard = () => {
             icon="newspaper"
             title="Ready to Analyze Market Sentiment"
             description="Select an equity above and run analysis to decode live news headlines and compute an aggregate FinBERT mood score."
-          />
+          >
+            <div className="quick-pick-row" role="group" aria-label="Quick select NSE equity">
+              {QUICK_STOCKS.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className="preset-chip"
+                  onClick={() => {
+                    setStock(name);
+                    fetchSentiment(name);
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </EmptyState>
         </Card>
       ) : (
         <div className="bento-grid">
@@ -188,7 +205,7 @@ const NewsSentimentDashboard = () => {
                   </div>
 
                   {sentimentData.summary && (
-                    <blockquote className="mood-quote">{sentimentData.summary}</blockquote>
+                    <blockquote className="mood-quote read-prose">{sentimentData.summary}</blockquote>
                   )}
                 </div>
               ) : null}
@@ -238,7 +255,7 @@ const NewsSentimentDashboard = () => {
                               <span>{item.title}</span>
                             </span>
                           )}
-                          <span className="news-row__time">
+                          <span className="news-row__time mono-num">
                             <Icon name="schedule" size={14} />
                             {formatUnixOrIsoDate(item.time)}
                           </span>

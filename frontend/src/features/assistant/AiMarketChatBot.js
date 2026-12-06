@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import SafeMarkdown from '../../components/common/SafeMarkdown';
 import { Icon } from '../../components/common/ui';
 import { useChatSession } from './useChatSession';
@@ -15,6 +15,7 @@ const AiMarketChatBot = ({ onGetInsights, stockName, activeContext = null }) => 
   const [isOpen, setIsOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const inputRef = useRef(null);
+  const fabRef = useRef(null);
 
   const focusedStock =
     activeContext?.stockName || (stockName && stockName !== 'Market Assistant' ? stockName : '');
@@ -43,6 +44,19 @@ const AiMarketChatBot = ({ onGetInsights, stockName, activeContext = null }) => 
     isOpen
   );
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (isFullScreen) setIsFullScreen(false);
+        setIsOpen(false);
+        fabRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, isFullScreen]);
+
   const toggleChat = () => {
     if (isOpen && isFullScreen) {
       setIsFullScreen(false);
@@ -69,8 +83,8 @@ const AiMarketChatBot = ({ onGetInsights, stockName, activeContext = null }) => 
         >
           <header className="assistant-panel__head">
             <div className="assistant-panel__brand">
-              <span className="assistant-panel__avatar">
-                <Icon name="auto_awesome" size={18} />
+              <span className="assistant-panel__avatar" aria-hidden="true">
+                <Icon name="forum" size={17} />
               </span>
               <div>
                 <h3 className="assistant-panel__title">TrendAI</h3>
@@ -147,6 +161,7 @@ const AiMarketChatBot = ({ onGetInsights, stockName, activeContext = null }) => 
                 ref={inputRef}
                 type="text"
                 className="composer-bar__input"
+                aria-label="Ask TrendAI"
                 placeholder={`Ask about ${stockName || 'stocks'}...`}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -169,13 +184,14 @@ const AiMarketChatBot = ({ onGetInsights, stockName, activeContext = null }) => 
 
       {!isFullScreen && (
         <button
+          ref={fabRef}
           type="button"
           className={`assistant-fab${isOpen ? ' is-open' : ''}`}
           onClick={toggleChat}
           aria-label={isOpen ? 'Close TrendAI' : 'Open TrendAI assistant'}
           title={isOpen ? 'Close TrendAI' : 'Ask TrendAI'}
         >
-          <Icon name={isOpen ? 'close' : 'auto_awesome'} size={22} />
+          <Icon name={isOpen ? 'close' : 'forum'} size={20} />
           {!isOpen && <span className="assistant-fab__label">TrendAI</span>}
         </button>
       )}

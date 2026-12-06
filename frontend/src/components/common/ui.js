@@ -14,13 +14,14 @@ export const Icon = ({ name, fill = false, size, className = '', title }) => (
 );
 
 /** Brand mark: NeuroStock logo image. */
-export const BrandMark = ({ size = 36 }) => (
+export const BrandMark = ({ size = 32 }) => (
   <img
     src="/Logo.png"
     alt="NeuroStock Logo"
     className="brand-mark"
     width={size}
     height={size}
+    decoding="async"
     style={{ objectFit: 'contain' }}
   />
 );
@@ -33,24 +34,15 @@ export const NvidiaMark = ({ size = 18, className = '' }) => (
     className={`nvidia-mark${className ? ` ${className}` : ''}`}
     width={size}
     height={size}
+    decoding="async"
     style={{ objectFit: 'contain' }}
   />
 );
 
 /** Consistent page title block used at the top of every view. */
-export const PageHeader = ({ eyebrow, icon, title, description, actions }) => (
+export const PageHeader = ({ title, description, actions }) => (
   <header className="page-header">
     <div className="page-header__text">
-      {eyebrow && (
-        <div className="eyebrow">
-          {icon && (
-            <span className="eyebrow__icon">
-              <Icon name={icon} fill size={15} />
-            </span>
-          )}
-          <span>{eyebrow}</span>
-        </div>
-      )}
       <h1 className="page-header__title">{title}</h1>
       {description && <p className="page-header__description">{description}</p>}
     </div>
@@ -64,16 +56,15 @@ export const Card = ({ as: Tag = 'section', className = '', children, ...rest })
   </Tag>
 );
 
-export const CardHeader = ({ icon, iconTone = 'primary', title, subtitle, actions, eyebrow }) => (
+export const CardHeader = ({ icon, iconTone = 'primary', title, subtitle, actions }) => (
   <div className="card-header">
     <div className="card-header__lead">
       {icon && (
-        <span className={`icon-tile icon-tile--${iconTone}`}>
-          <Icon name={icon} size={18} />
+        <span className={`card-header__icon card-header__icon--${iconTone}`} aria-hidden="true">
+          <Icon name={icon} size={19} />
         </span>
       )}
       <div className="card-header__text">
-        {eyebrow && <span className="card-header__eyebrow">{eyebrow}</span>}
         <h2 className="card-header__title">{title}</h2>
         {subtitle && <p className="card-header__subtitle">{subtitle}</p>}
       </div>
@@ -84,7 +75,7 @@ export const CardHeader = ({ icon, iconTone = 'primary', title, subtitle, action
 
 export const Badge = ({ tone = 'neutral', icon, children, className = '' }) => (
   <span className={`badge badge--${tone}${className ? ` ${className}` : ''}`}>
-    {icon && <Icon name={icon} size={14} />}
+    {icon && <Icon name={icon} size={13} />}
     {children}
   </span>
 );
@@ -102,10 +93,12 @@ export const ChangeBadge = ({ value, suffix = '%', digits = 2 }) => {
   );
 };
 
-export const Spinner = ({ size = 'md' }) => <span className={`spinner spinner--${size}`} role="status" aria-label="Loading" />;
+export const Spinner = ({ size = 'md' }) => (
+  <span className={`spinner spinner--${size}`} role="status" aria-label="Loading" />
+);
 
 export const Loader = ({ label = 'Loading…', className = '' }) => (
-  <div className={`loader${className ? ` ${className}` : ''}`}>
+  <div className={`loader${className ? ` ${className}` : ''}`} role="status" aria-live="polite">
     <Spinner />
     <span>{label}</span>
   </div>
@@ -113,8 +106,8 @@ export const Loader = ({ label = 'Loading…', className = '' }) => (
 
 export const EmptyState = ({ icon = 'insights', title, description, children }) => (
   <div className="empty-state">
-    <span className="empty-state__icon">
-      <Icon name={icon} size={28} />
+    <span className="empty-state__icon" aria-hidden="true">
+      <Icon name={icon} size={24} />
     </span>
     {title && <h3 className="empty-state__title">{title}</h3>}
     {description && <p className="empty-state__description">{description}</p>}
@@ -123,8 +116,8 @@ export const EmptyState = ({ icon = 'insights', title, description, children }) 
 );
 
 export const Callout = ({ tone = 'neutral', icon = 'info', title, children }) => (
-  <div className={`callout callout--${tone}`}>
-    <Icon name={icon} size={20} className="callout__icon" />
+  <div className={`callout callout--${tone}`} role={tone === 'error' ? 'alert' : 'status'}>
+    <Icon name={icon} size={19} className="callout__icon" />
     <div className="callout__body">
       {title && <strong className="callout__title">{title}</strong>}
       <div>{children}</div>
@@ -136,7 +129,7 @@ export const Callout = ({ tone = 'neutral', icon = 'info', title, children }) =>
 export const Stat = ({ label, value, hint, tone, icon, emphasis = false }) => (
   <div className={`stat${tone ? ` stat--${tone}` : ''}${emphasis ? ' stat--emphasis' : ''}`}>
     <span className="stat__label">
-      {icon && <Icon name={icon} size={15} />}
+      {icon && <Icon name={icon} size={14} />}
       {label}
     </span>
     <span className="stat__value">{value}</span>

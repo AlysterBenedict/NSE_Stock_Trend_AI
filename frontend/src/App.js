@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import CommandPalette from './components/common/CommandPalette';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import WatchlistDrawer from './components/common/WatchlistDrawer';
-import { Icon, Loader } from './components/common/ui';
+import { Loader } from './components/common/ui';
 import AppFooter from './components/layout/AppFooter';
 import AppHeader from './components/layout/AppHeader';
 import { MarketDataProvider } from './context/MarketDataContext';
@@ -435,11 +435,6 @@ function AppWorkspace({ user, authLoading }) {
   if (authLoading) {
     return (
       <div className="app-shell">
-        <div className="ambient-canvas" aria-hidden="true">
-          <span className="ambient-blob ambient-blob--sage" />
-          <span className="ambient-blob ambient-blob--rose" />
-          <span className="ambient-blob ambient-blob--mist" />
-        </div>
         <div className="fullscreen-loader">
           <Loader label="Checking session..." />
         </div>
@@ -454,11 +449,9 @@ function AppWorkspace({ user, authLoading }) {
 
   return (
     <div className="app-shell">
-      <div className="ambient-canvas" aria-hidden="true">
-        <span className="ambient-blob ambient-blob--sage" />
-        <span className="ambient-blob ambient-blob--rose" />
-        <span className="ambient-blob ambient-blob--mist" />
-      </div>
+      <a href="#main-content" className="skip-link">
+        Skip to workspace
+      </a>
 
       <AppHeader
         user={user}
@@ -466,6 +459,7 @@ function AppWorkspace({ user, authLoading }) {
         tabGroups={showWorkspace ? TAB_GROUPS : []}
         activeTab={activeTab}
         onTabChange={navigateToTab}
+        onResetCurrentTab={showWorkspace ? handleResetCurrentTab : null}
         onOpenCommandPalette={() => setCmdOpen(true)}
         onOpenWatchlist={() => setWatchlistOpen(true)}
         watchlistCount={watchlistItems.length}
@@ -476,7 +470,7 @@ function AppWorkspace({ user, authLoading }) {
       />
 
       {!user ? (
-        <main className="content-area content-area--auth">
+        <main id="main-content" tabIndex={-1} className="content-area content-area--auth">
           {authForm === 'login' ? (
             <LoginPage toggleForm={() => setAuthForm('signup')} />
           ) : (
@@ -484,11 +478,11 @@ function AppWorkspace({ user, authLoading }) {
           )}
         </main>
       ) : !llmStatusChecked ? (
-        <main className="content-area content-area--auth">
+        <main id="main-content" tabIndex={-1} className="content-area content-area--auth">
           <Loader label="Loading workspace..." />
         </main>
       ) : showLlmOnboarding ? (
-        <main className="content-area content-area--auth">
+        <main id="main-content" tabIndex={-1} className="content-area content-area--auth">
           <LlmConfigCard
             user={user}
             llmSettings={llmSettings}
@@ -497,20 +491,7 @@ function AppWorkspace({ user, authLoading }) {
           />
         </main>
       ) : (
-        <main className="content-area">
-          <div className="page-reset-bar">
-            <button
-              type="button"
-              className="btn btn--secondary btn--sm"
-              onClick={handleResetCurrentTab}
-              title="Reset current page"
-              aria-label="Reset current page"
-            >
-              <Icon name="restart_alt" size={15} />
-              <span>Reset</span>
-            </button>
-          </div>
-
+        <main id="main-content" tabIndex={-1} className="content-area">
           <ErrorBoundary onReset={handleResetCurrentTab}>
             {visitedTabs.has('market') && (
               <div key={`market-${tabResetKeys.market}`} style={{ display: activeTab === 'market' ? 'block' : 'none', width: '100%' }}>

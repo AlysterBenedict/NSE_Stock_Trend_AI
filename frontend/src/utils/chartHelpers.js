@@ -4,8 +4,10 @@ const LIGHT_CHART_COLORS = {
   primary: '#456150',
   primaryContainer: '#5d7a68',
   historical: '#273141',
-  areaTop: 'rgba(93, 122, 104, 0.26)',
+  areaTop: 'rgba(93, 122, 104, 0.24)',
   areaBottom: 'rgba(93, 122, 104, 0.0)',
+  downAreaTop: 'rgba(156, 100, 109, 0.24)',
+  downAreaBottom: 'rgba(156, 100, 109, 0.02)',
   up: '#5d7a68',
   down: '#9c646d',
   tertiary: '#804c55',
@@ -14,10 +16,14 @@ const LIGHT_CHART_COLORS = {
   volume: 'rgba(175, 206, 185, 0.85)',
   bandUpper: 'rgba(93, 122, 104, 0.55)',
   bandLower: 'rgba(156, 100, 109, 0.55)',
-  text: '#5f6660',
-  grid: 'rgba(18, 28, 44, 0.045)',
+  text: '#59615b',
+  grid: 'rgba(18, 28, 44, 0.06)',
   crosshair: 'rgba(69, 97, 80, 0.35)',
   crosshairLabelBg: '#456150',
+  quadLead: 'rgba(93, 122, 104, 0.07)',
+  quadMid: 'rgba(127, 85, 54, 0.045)',
+  quadLag: 'rgba(156, 100, 109, 0.07)',
+  surfaceStroke: '#ffffff',
 };
 
 const DARK_CHART_COLORS = {
@@ -26,6 +32,8 @@ const DARK_CHART_COLORS = {
   historical: '#cbd6e6',
   areaTop: 'rgba(134, 200, 160, 0.22)',
   areaBottom: 'rgba(134, 200, 160, 0.0)',
+  downAreaTop: 'rgba(229, 139, 153, 0.24)',
+  downAreaBottom: 'rgba(229, 139, 153, 0.02)',
   up: '#79be95',
   down: '#dc8594',
   tertiary: '#e58b99',
@@ -35,9 +43,13 @@ const DARK_CHART_COLORS = {
   bandUpper: 'rgba(134, 200, 160, 0.58)',
   bandLower: 'rgba(229, 139, 153, 0.58)',
   text: '#95a3b8',
-  grid: 'rgba(235, 240, 247, 0.055)',
+  grid: 'rgba(235, 240, 247, 0.065)',
   crosshair: 'rgba(134, 200, 160, 0.42)',
   crosshairLabelBg: '#2b4a3a',
+  quadLead: 'rgba(134, 200, 160, 0.075)',
+  quadMid: 'rgba(226, 177, 132, 0.05)',
+  quadLag: 'rgba(229, 139, 153, 0.075)',
+  surfaceStroke: '#121824',
 };
 
 export function getChartColors(theme = 'light') {
@@ -87,7 +99,7 @@ export function getLightChartOptions(overrides = {}, theme = 'light') {
     layout: {
       background: { type: ColorType.Solid, color: 'transparent' },
       textColor: colors.text,
-      fontFamily: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+      fontFamily: "'Schibsted Grotesk', -apple-system, 'Segoe UI', sans-serif",
       fontSize: 11,
       attributionLogo: false,
     },

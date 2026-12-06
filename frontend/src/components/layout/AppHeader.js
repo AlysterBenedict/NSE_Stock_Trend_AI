@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import LlmSettingsPopup from '../common/LlmSettingsPopup';
 import { BrandMark, Icon, NvidiaMark } from '../common/ui';
@@ -19,6 +19,7 @@ const AppHeader = ({
   tabGroups = [],
   activeTab,
   onTabChange,
+  onResetCurrentTab = null,
   onOpenCommandPalette,
   onOpenWatchlist,
   watchlistCount = 0,
@@ -30,6 +31,7 @@ const AppHeader = ({
   const [session, setSession] = useState(getNseSession());
   const [llmPopupOpen, setLlmPopupOpen] = useState(false);
   const llmPillRef = useRef(null);
+  const tabRefs = useRef([]);
   const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -42,6 +44,27 @@ const AppHeader = ({
       setLlmPopupOpen(false);
     }
   }, [user]);
+
+  const flatTabs = useMemo(() => tabGroups.flatMap((g) => g.tabs), [tabGroups]);
+
+  const handleTabKeyDown = (e, tabId) => {
+    if (!flatTabs.length) return;
+    const currentIndex = flatTabs.findIndex((t) => t.id === tabId);
+    if (currentIndex === -1) return;
+
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % flatTabs.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + flatTabs.length) % flatTabs.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = flatTabs.length - 1;
+
+    if (nextIndex !== -1) {
+      e.preventDefault();
+      const targetTab = flatTabs[nextIndex];
+      onTabChange?.(targetTab.id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const initial = (user?.email || 'U').charAt(0).toUpperCase();
   const lmOnline = Boolean(llmSettings?.lm_studio_available);
@@ -61,23 +84,24 @@ const AppHeader = ({
     }
   };
 
+  let runningTabIdx = 0;
+
   return (
     <header className="app-header">
       <div className="app-header__bar">
         <div className="brand">
-          <BrandMark />
-          <div className="brand__text">
+          <BrandMark size={32} />
+          <div className="brand__lockup">
             <span className="brand__name">NeuroStock</span>
-            <span className="brand__tagline">NSE forecasting suite</span>
+            <span className="brand__market">NSE</span>
           </div>
         </div>
 
         <div className="app-header__right">
-          <div className={`session-pill ${session.open ? 'is-open' : 'is-closed'}`}>
-            <span className="session-pill__dot" />
+          <div className={`session-pill ${session.open ? 'is-open' : 'is-closed'}`} aria-live="polite">
+            <span className="session-pill__dot" aria-hidden="true" />
             <span className="session-pill__label">NSE {session.open ? 'Open' : 'Closed'}</span>
-            <span className="session-pill__sep" />
-            <Icon name="schedule" size={15} />
+            <span className="session-pill__sep" aria-hidden="true" />
             <span className="session-pill__time">{session.time} IST</span>
           </div>
 
@@ -129,10 +153,10 @@ const AppHeader = ({
                   aria-label={`LLM Connection Settings: ${llmDisplayName} (${isLlmOnline ? 'Online' : 'Offline'})`}
                   title={`LLM Connection: ${llmDisplayName} (${isLlmOnline ? 'Online' : 'Click to configure NVIDIA API key'})`}
                 >
-                  <NvidiaMark size={16} className="llm-pill-btn__logo" />
+                  <NvidiaMark size={15} className="llm-pill-btn__logo" />
                   <span className="llm-pill-btn__label">{llmDisplayName}</span>
                   <span
-                    className={`llm-pill-btn__dot ${isLlmOnline ? 'llm-pill-btn__dot--green' : 'llm-pill-btn__dot--red'}`}
+                    className={`llm-pill-btn__dot ${isLlmOnline ? 'llm-pill-btn__dot--online' : 'llm-pill-btn__dot--offline'}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -148,12 +172,12 @@ const AppHeader = ({
               </div>
 
               <div className="user-chip">
-                <span className="user-chip__avatar">{initial}</span>
+                <span className="user-chip__avatar" aria-hidden="true">{initial}</span>
                 <span className="user-chip__email" title={user.email}>
                   {user.email || 'User'}
                 </span>
                 <button type="button" className="icon-btn" onClick={onLogout} title="Log out" aria-label="Log out">
-                  <Icon name="logout" size={18} />
+                  <Icon name="logout" size={17} />
                 </button>
               </div>
             </>
@@ -162,33 +186,59 @@ const AppHeader = ({
       </div>
 
       {user && tabGroups.length > 0 && (
-        <nav className="app-nav" aria-label="Primary">
-          <div className="app-nav__track" role="tablist">
-            {tabGroups.map((group, gi) => (
-              <React.Fragment key={group.label}>
-                {gi > 0 && <span className="app-nav__divider" aria-hidden="true" />}
-                <div className="app-nav__group" aria-label={group.label}>
-                  {group.tabs.map((tab) => {
-                    const active = activeTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        className={`tab-item${active ? ' active' : ''}`}
-                        onClick={() => onTabChange(tab.id)}
-                      >
-                        <Icon name={tab.icon} size={18} fill={active} />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </React.Fragment>
-            ))}
+        <div className="app-nav-wrap">
+          <div className="app-nav-row">
+            <nav className="app-nav" aria-label="Primary">
+              <div className="app-nav__track" role="tablist">
+                {tabGroups.map((group, gi) => (
+                  <React.Fragment key={group.label}>
+                    {gi > 0 && <span className="app-nav__divider" aria-hidden="true" />}
+                    <div className="app-nav__group" aria-label={group.label}>
+                      {group.tabs.map((tab) => {
+                        const active = activeTab === tab.id;
+                        const idx = runningTabIdx;
+                        runningTabIdx += 1;
+                        return (
+                          <button
+                            key={tab.id}
+                            ref={(el) => {
+                              tabRefs.current[idx] = el;
+                            }}
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            tabIndex={active ? 0 : -1}
+                            className={`tab-item${active ? ' active' : ''}`}
+                            onClick={() => onTabChange(tab.id)}
+                            onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
+                          >
+                            <Icon name={tab.icon} size={16} fill={active} />
+                            <span>{tab.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+            </nav>
+
+            {onResetCurrentTab && (
+              <div className="app-nav__util">
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  onClick={onResetCurrentTab}
+                  title="Reset current page"
+                  aria-label="Reset current page"
+                >
+                  <Icon name="restart_alt" size={15} />
+                  <span>Reset</span>
+                </button>
+              </div>
+            )}
           </div>
-        </nav>
+        </div>
       )}
     </header>
   );

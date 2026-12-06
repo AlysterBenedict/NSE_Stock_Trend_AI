@@ -126,8 +126,8 @@ const BacktestLabDashboard = () => {
     );
     const ddStrat = ddChart.addAreaSeries({
       lineColor: colors.down,
-      topColor: 'rgba(156, 100, 109, 0.25)',
-      bottomColor: 'rgba(156, 100, 109, 0.02)',
+      topColor: colors.downAreaTop,
+      bottomColor: colors.downAreaBottom,
       lineWidth: 2,
       title: 'Strategy DD%',
     });
@@ -163,8 +163,6 @@ const BacktestLabDashboard = () => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Paper-Trade & Tear Sheet"
-        icon="science"
         title="Walk-Forward Strategy Backtest Lab"
         description="Replay non-overlapping AI portfolio strategies with real NSE STT, brokerage, and slippage deductions against equal-weighted market and buy-and-hold benchmarks."
       />
@@ -180,8 +178,8 @@ const BacktestLabDashboard = () => {
             />
 
             <div className="form-stack">
-              <Field label="Strategy Architecture">
-                <select className="input" value={strategy} onChange={(e) => setStrategy(e.target.value)}>
+              <Field label="Strategy Architecture" htmlFor="bt-strategy">
+                <select id="bt-strategy" className="input" value={strategy} onChange={(e) => setStrategy(e.target.value)}>
                   {STRATEGIES.map((st) => (
                     <option key={st.value} value={st.value}>
                       {st.label}
@@ -191,8 +189,9 @@ const BacktestLabDashboard = () => {
               </Field>
 
               {strategy === 'single_stock' && (
-                <Field label="Target Equity" hint="NSE">
+                <Field label="Target Equity" hint="NSE" htmlFor="bt-stock">
                   <SearchableSelect
+                    id="bt-stock"
                     options={PREDICTION_STOCK_OPTIONS}
                     value={stockName}
                     onChange={setStockName}
@@ -233,8 +232,8 @@ const BacktestLabDashboard = () => {
                 </div>
               </Field>
 
-              <Field label="Forecasting Model">
-                <select className="input" value={algorithm} onChange={(e) => setAlgorithm(e.target.value)}>
+              <Field label="Forecasting Model" htmlFor="bt-algo">
+                <select id="bt-algo" className="input" value={algorithm} onChange={(e) => setAlgorithm(e.target.value)}>
                   {ALGORITHM_OPTIONS.map((a) => (
                     <option key={a.value} value={a.value}>
                       {a.label}
@@ -258,8 +257,9 @@ const BacktestLabDashboard = () => {
                 </div>
               </Field>
 
-              <Field label="NSE STT + Brokerage + Slippage" hint={`${costBps} bps`}>
+              <Field label="NSE STT + Brokerage + Slippage" hint={`${costBps} bps`} htmlFor="bt-cost">
                 <input
+                  id="bt-cost"
                   type="range"
                   min="0"
                   max="35"
@@ -329,53 +329,53 @@ const BacktestLabDashboard = () => {
               </div>
 
               <div className="kpi-grid kpi-grid--4">
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Net Portfolio Value</span>
                     <Icon name="account_balance" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
-                  <div className="kpi-card__value">{formatINR(m.final_capital, 0)}</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{formatINR(m.final_capital, 0)}</div>
+                  <div className="kpi-card__foot mono-num">
                     <ChangeBadge value={m.total_return_pct} />
                     <span>CAGR {m.cagr_pct}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Net Alpha vs Benchmark</span>
                     <Icon name="trending_up" size={18} className="kpi-card__icon kpi-card__icon--secondary" />
                   </div>
-                  <div className={`kpi-card__value ${m.alpha_pct >= 0 ? 'is-up' : 'is-down'}`}>
+                  <div className={`kpi-card__value mono-num ${m.alpha_pct >= 0 ? 'is-up' : 'is-down'}`}>
                     {formatSigned(m.alpha_pct)}%
                   </div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__foot mono-num">
                     <span>Bench {formatSigned(m.benchmark_return_pct)}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Sharpe &amp; Sortino</span>
                     <Icon name="equalizer" size={18} className="kpi-card__icon kpi-card__icon--primary" />
                   </div>
-                  <div className="kpi-card__value">{m.sharpe_ratio}</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num">{m.sharpe_ratio}</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>Sortino {m.sortino_ratio}</span>
                     <span>Win {m.win_rate_pct}%</span>
                   </div>
-                </Card>
+                </div>
 
-                <Card className="kpi-card">
+                <div className="kpi-card">
                   <div className="kpi-card__head">
                     <span>Max Drawdown</span>
                     <Icon name="shield" size={18} className="kpi-card__icon kpi-card__icon--tertiary" />
                   </div>
-                  <div className="kpi-card__value is-down">-{m.max_drawdown_pct}%</div>
-                  <div className="kpi-card__foot">
+                  <div className="kpi-card__value mono-num is-down">-{m.max_drawdown_pct}%</div>
+                  <div className="kpi-card__foot mono-num">
                     <span>Bench -{m.benchmark_max_drawdown_pct}%</span>
                   </div>
-                </Card>
+                </div>
               </div>
 
               <Card>
@@ -416,21 +416,21 @@ const BacktestLabDashboard = () => {
                         <tr>
                           <th>Rebalance Date</th>
                           <th>Top Holdings</th>
-                          <th className="num">Turnover</th>
-                          <th className="num">Strategy Return</th>
-                          <th className="num">Benchmark</th>
+                          <th className="col-num">Turnover</th>
+                          <th className="col-num">Strategy Return</th>
+                          <th className="col-num">Benchmark</th>
                         </tr>
                       </thead>
                       <tbody>
                         {result.recent_rebalances.map((rb) => (
                           <tr key={rb.date}>
-                            <td>{rb.date}</td>
+                            <td className="mono-num">{rb.date}</td>
                             <td>{(rb.top_holdings || []).join(', ')}</td>
-                            <td className="num">{rb.turnover_pct}%</td>
-                            <td className="num">
+                            <td className="col-num mono-num">{rb.turnover_pct}%</td>
+                            <td className="col-num">
                               <ChangeBadge value={rb.period_return_pct} />
                             </td>
-                            <td className="num">{formatSigned(rb.benchmark_return_pct)}%</td>
+                            <td className="col-num mono-num">{formatSigned(rb.benchmark_return_pct)}%</td>
                           </tr>
                         ))}
                       </tbody>

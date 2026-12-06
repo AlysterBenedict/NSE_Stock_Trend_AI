@@ -1,28 +1,27 @@
 import React, { useState } from 'react';
-import { BrandMark, Callout, Field, Icon, Spinner } from '../../components/common/ui';
+import { Callout, Field, Icon, Spinner } from '../../components/common/ui';
 import { auth, signInWithEmailAndPassword } from '../../services/firebaseAuth';
+import AuthDossier from './AuthDossier';
 
-const HIGHLIGHTS = [
+const SPECS = [
   {
-    icon: 'query_stats',
-    title: 'Multi-model price forecasts and comparison',
-    detail: 'Stacking Ensemble, AttentionNet, LightGBM, CatBoost, and XGBoost with 90% confidence intervals.',
+    term: 'Signal Engine',
+    detail: '133 stationary & cross-sectional features across Stacking Ensemble, AttentionNet, LightGBM, CatBoost, and XGBoost.',
   },
   {
-    icon: 'account_balance_wallet',
-    title: 'Portfolio simulation and Investment recommendation engine',
-    detail: 'Portfolio Optimization, Monte Carlo Simulation, Sharpe Ratio, Max Drawdown, Scenario Analysis.',
+    term: 'Horizon & Replay',
+    detail: 'Direct 1D–63D quantile cones (90% bands), NSE 100 Alpha Radar, and walk-forward backtests with STT cost assumptions.',
   },
   {
-    icon: 'newspaper',
-    title: 'News sentiment',
-    detail: 'Real-time headline scoring paired with technical charts and an interactive AI assistant.',
+    term: 'Risk & Research',
+    detail: '10,000-path GARCH(1,1)-t Monte Carlo portfolio optimizer, FinBERT headline scoring, and TrendAI assistant.',
   },
 ];
 
 const LoginPage = ({ toggleForm }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -52,38 +51,11 @@ const LoginPage = ({ toggleForm }) => {
 
   return (
     <div className="auth-layout">
-      <section className="auth-intro">
-        <div className="eyebrow">
-          <span className="eyebrow__icon">
-            <Icon name="insights" fill size={15} />
-          </span>
-          <span>Quantitative NSE Analytics</span>
-        </div>
-        <div className="auth-brand-hero">
-          <div className="auth-brand-hero__logo">
-            <BrandMark size={200} />
-          </div>
-          
-        </div>
-        <p className="auth-intro__lead">
-          Track live NSE equities, predict stock prices, compare ML forecast models side by side, simulate portfolio
-          trajectories, and chat with TrendAI in one workspace.
-        </p>
-
-        <ul className="auth-highlights">
-          {HIGHLIGHTS.map((item) => (
-            <li key={item.title} className="auth-highlight">
-              <span className="icon-tile icon-tile--primary">
-                <Icon name={item.icon} size={18} />
-              </span>
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <AuthDossier
+        headline="Ensemble equity forecasting & stochastic portfolio risk for NSE bluechips."
+        lead="Track live constituent quotes, benchmark seven forecasting architectures side by side, simulate correlated wealth cones, and query FinBERT news catalysts in a single research workstation."
+        specs={SPECS}
+      />
 
       <section className="card auth-card">
         <div className="auth-card__header">
@@ -112,15 +84,23 @@ const LoginPage = ({ toggleForm }) => {
             <div className="input-shell">
               <Icon name="lock" size={18} className="input-shell__icon" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 id="login-password"
-                className="input input--with-icon"
+                className="input input--with-icon input--with-action"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
                 placeholder="Enter your password"
               />
+              <button
+                type="button"
+                className="input-shell__toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                <Icon name={showPassword ? 'visibility_off' : 'visibility'} size={18} />
+              </button>
             </div>
           </Field>
 

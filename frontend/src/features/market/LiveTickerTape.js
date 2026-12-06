@@ -15,10 +15,14 @@ const LiveTickerTape = ({ data }) => {
             : `${item.pChange}%`;
 
           return (
-            <div key={`${item.symbol}-${index}`} className="ticker-item">
+            <div
+              key={`${item.symbol}-${index}`}
+              className="ticker-item"
+              aria-hidden={index >= data.length ? 'true' : undefined}
+            >
               <span className="ticker-symbol">{item.symbol.split('.')[0]}</span>
-              <span className="ticker-price">₹{formatPrice(item.price)}</span>
-              <span className={`ticker-delta ticker-delta--${tone}`}>{formattedPct}</span>
+              <span className="ticker-price mono-num">₹{formatPrice(item.price)}</span>
+              <span className={`ticker-delta ticker-delta--${tone} mono-num`}>{formattedPct}</span>
             </div>
           );
         })}

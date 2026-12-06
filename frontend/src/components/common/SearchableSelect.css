@@ -12,55 +12,71 @@
   position: relative;
   display: flex;
   align-items: center;
-  cursor: pointer;
 }
 
 .searchable-lead {
   position: absolute;
-  left: 14px;
-  font-size: 18px !important;
+  left: 12px;
+  font-size: 17px !important;
   color: var(--on-surface-muted);
   pointer-events: none;
 }
 
 .searchable-input {
   width: 100%;
-  height: 46px;
-  padding: 0 42px 0 40px;
+  height: 40px;
+  padding: 0 38px 0 36px;
   background: var(--surface-low);
-  border: 1px solid transparent;
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
   color: var(--on-surface);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
   outline: none;
   text-overflow: ellipsis;
-  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .searchable-input::placeholder {
   color: var(--on-surface-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .searchable-input:hover {
   background: var(--surface-container);
+  border-color: var(--outline-variant);
 }
 
 .searchable-input:focus {
   background: var(--surface-lowest);
-  border-color: var(--primary-fixed-dim);
+  border-color: var(--primary);
   box-shadow: var(--ring);
 }
 
-.arrow-icon {
+.searchable-toggle {
   position: absolute;
-  right: 12px;
-  font-size: 20px !important;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--on-surface-variant);
-  transition: transform var(--dur) var(--ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchable-toggle:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+.arrow-icon {
+  font-size: 19px !important;
+  transition: transform var(--dur-fast) var(--ease-out);
   pointer-events: none;
 }
 
@@ -70,24 +86,25 @@
 
 .searchable-options-list {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
   margin: 0;
-  padding: 6px;
+  padding: 4px;
   list-style: none;
   background: var(--surface-lowest);
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--hairline);
-  max-height: 300px;
+  box-shadow: var(--shadow-md);
+  max-height: 280px;
   overflow-y: auto;
-  animation: ss-in 160ms var(--ease);
+  animation: ss-in var(--dur-fast) var(--ease-out);
 }
 
 @keyframes ss-in {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
   to {
     opacity: 1;
@@ -100,14 +117,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   color: var(--on-surface);
-  font-size: 13px;
-  transition: background 120ms ease;
+  font-size: var(--text-sm);
+  transition: background var(--dur-fast) var(--ease-out);
 }
 
+.searchable-option.is-highlighted,
 .searchable-option:hover {
   background: var(--surface-low);
 }
@@ -119,7 +137,7 @@
 }
 
 .searchable-check {
-  font-size: 18px !important;
+  font-size: 17px !important;
   color: var(--primary);
 }
 
@@ -131,4 +149,11 @@
 
 .searchable-option.no-results:hover {
   background: transparent;
+}
+
+@media (max-width: 680px) {
+  .searchable-input {
+    height: 44px;
+    font-size: 16px;
+  }
 }

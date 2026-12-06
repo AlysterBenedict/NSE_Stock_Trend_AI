@@ -33,8 +33,6 @@ const FinancialEducationTutor = () => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Interactive Curriculum"
-        icon="school"
         title="FinTeach Financial Tutor"
         description="Ask questions on valuation ratios, portfolio construction, macroeconomics, and risk principles. Your session stays preserved as you switch tabs."
         actions={
@@ -47,12 +45,13 @@ const FinancialEducationTutor = () => {
       <Card className="tutor-shell">
         <div className="tutor-messages">
           {messages.map((msg, index) => (
-            <div key={index} className={`chat-row chat-row--${msg.role}`}>
-              <span className={`chat-avatar chat-avatar--${msg.role}`}>
-                <Icon name={msg.role === 'user' ? 'person' : 'school'} size={18} />
-              </span>
-              <div className={`chat-bubble-card chat-bubble-card--${msg.role}`}>
-                <div className="markdown-body">
+            <div key={index} className={`tutor-entry tutor-entry--${msg.role}`}>
+              <div className="tutor-entry__meta">
+                <Icon name={msg.role === 'user' ? 'person' : 'school'} size={15} />
+                <span>{msg.role === 'user' ? 'Your Question' : 'FinTeach'}</span>
+              </div>
+              <div className={`tutor-entry__body tutor-entry__body--${msg.role}`}>
+                <div className="markdown-body read-prose">
                   <SafeMarkdown>{msg.text}</SafeMarkdown>
                 </div>
               </div>
@@ -60,11 +59,12 @@ const FinancialEducationTutor = () => {
           ))}
 
           {isLoading && (
-            <div className="chat-row chat-row--bot">
-              <span className="chat-avatar chat-avatar--bot">
-                <Icon name="school" size={18} />
-              </span>
-              <div className="chat-bubble-card chat-bubble-card--bot">
+            <div className="tutor-entry tutor-entry--bot">
+              <div className="tutor-entry__meta">
+                <Icon name="school" size={15} />
+                <span>FinTeach</span>
+              </div>
+              <div className="tutor-entry__body tutor-entry__body--bot">
                 <div className="typing-dots" aria-label="Thinking">
                   <span />
                   <span />
@@ -86,7 +86,7 @@ const FinancialEducationTutor = () => {
                 onClick={() => handleSend(s)}
                 disabled={isLoading}
               >
-                <Icon name="lightbulb" size={15} />
+                <Icon name="lightbulb" size={14} />
                 <span>{s}</span>
               </button>
             ))}
@@ -96,6 +96,7 @@ const FinancialEducationTutor = () => {
             <input
               type="text"
               className="composer-bar__input"
+              aria-label="Ask a financial question"
               placeholder="Ask a financial question..."
               value={input}
               onChange={(e) => setInput(e.target.value)}

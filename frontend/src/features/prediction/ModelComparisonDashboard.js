@@ -52,8 +52,6 @@ const ModelComparisonDashboard = ({
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Dual-Model Benchmark"
-        icon="compare_arrows"
         title="Model Comparison"
         description="Evaluate two forecasting architectures side by side on the same equity and target date to measure signal consensus and forecast dispersion."
       />
@@ -80,7 +78,7 @@ const ModelComparisonDashboard = ({
       {hasBoth && midpoint !== null && (
         <Card className="consensus-strip">
           <div className="consensus-strip__lead">
-            <span className="eyebrow-inline">Dual-Model Synthesis</span>
+            <h2 className="consensus-strip__title">Dual-Model Synthesis</h2>
             <Badge tone={consensus.tone} icon="balance">
               {consensus.label}
             </Badge>

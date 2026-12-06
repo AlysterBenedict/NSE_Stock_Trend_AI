@@ -69,8 +69,18 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
       setSortDesc((d) => !d);
     } else {
       setSortKey(key);
-      setSortDesc(true);
+      setSortDesc(key !== 'alpha_rank');
     }
+  };
+
+  const sortIcon = (key) => {
+    if (sortKey !== key) return 'unfold_more';
+    return sortDesc ? 'arrow_downward' : 'arrow_upward';
+  };
+
+  const ariaSort = (key) => {
+    if (sortKey !== key) return 'none';
+    return sortDesc ? 'descending' : 'ascending';
   };
 
   const filteredStocks = useMemo(() => {
@@ -101,8 +111,6 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Cross-Sectional AI Screening"
-        icon="radar"
         title="NSE 100 Alpha Radar"
         description="Scores all 100 NSE bluechips in a single vectorized Global Panel pass with 7-model consensus, reward-to-risk quantile ratios, sector rotation quadrants, and live macro regime."
         actions={
@@ -156,7 +164,7 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
             <Badge tone={macro.tone} icon="public">
               {macro.regime_label}
             </Badge>
-            <span className="macro-ribbon__date">
+            <span className="macro-ribbon__date mono-num">
               As of {data?.as_of || 'Latest Session'} · Horizon h={data?.active_horizon}D
             </span>
           </div>
@@ -164,33 +172,33 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
           <div className="macro-ribbon__metrics">
             <div className="macro-chip">
               <span>India VIX</span>
-              <strong>{macro.india_vix}</strong>
+              <strong className="mono-num">{macro.india_vix}</strong>
             </div>
             <div className="macro-chip">
               <span>Nifty 21D</span>
-              <strong className={macro.nifty_21d_pct >= 0 ? 'is-up' : 'is-down'}>
+              <strong className={`mono-num ${macro.nifty_21d_pct >= 0 ? 'is-up' : 'is-down'}`}>
                 {formatSigned(macro.nifty_21d_pct)}%
               </strong>
             </div>
             <div className="macro-chip">
               <span>Bank / Nifty 5D</span>
-              <strong className={macro.bank_nifty_rel_5d_pct >= 0 ? 'is-up' : 'is-down'}>
+              <strong className={`mono-num ${macro.bank_nifty_rel_5d_pct >= 0 ? 'is-up' : 'is-down'}`}>
                 {formatSigned(macro.bank_nifty_rel_5d_pct)}%
               </strong>
             </div>
             <div className="macro-chip">
               <span>IT / Nifty 5D</span>
-              <strong className={macro.it_nifty_rel_5d_pct >= 0 ? 'is-up' : 'is-down'}>
+              <strong className={`mono-num ${macro.it_nifty_rel_5d_pct >= 0 ? 'is-up' : 'is-down'}`}>
                 {formatSigned(macro.it_nifty_rel_5d_pct)}%
               </strong>
             </div>
             <div className="macro-chip">
               <span>USD/INR 5D</span>
-              <strong>{formatSigned(macro.usdinr_5d_pct)}%</strong>
+              <strong className="mono-num">{formatSigned(macro.usdinr_5d_pct)}%</strong>
             </div>
             <div className="macro-chip">
               <span>Brent 5D</span>
-              <strong>{formatSigned(macro.brent_5d_pct)}%</strong>
+              <strong className="mono-num">{formatSigned(macro.brent_5d_pct)}%</strong>
             </div>
           </div>
         </Card>
@@ -261,8 +269,12 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                         onClick={() => onJumpToForecast?.(s.name)}
                       >
                         <div>
-                          <strong>#{s.alpha_rank} {s.name}</strong>
-                          <span>{s.sector} · R:R {s.rr_ratio}x</span>
+                          <strong>
+                            <span className="mono-num">#{s.alpha_rank}</span> {s.name}
+                          </strong>
+                          <span>
+                            {s.sector} · <span className="mono-num">R:R {s.rr_ratio}x</span>
+                          </span>
                         </div>
                         <ChangeBadge value={s.predicted_return_pct} />
                       </button>
@@ -281,8 +293,12 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                         onClick={() => onJumpToForecast?.(s.name)}
                       >
                         <div>
-                          <strong>#{s.alpha_rank} {s.name}</strong>
-                          <span>{s.sector} · Vol {s.vol_ann_pct}%</span>
+                          <strong>
+                            <span className="mono-num">#{s.alpha_rank}</span> {s.name}
+                          </strong>
+                          <span>
+                            {s.sector} · <span className="mono-num">Vol {s.vol_ann_pct}%</span>
+                          </span>
                         </div>
                         <ChangeBadge value={s.predicted_return_pct} />
                       </button>
@@ -293,20 +309,28 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
             </Card>
           </div>
 
-          <Card>
-            <CardHeader
-              icon="table_chart"
-              iconTone="primary"
-              title="Full NSE 100 Alpha Leaderboard"
-              subtitle={`Showing ${filteredStocks.length} of ${(data?.stocks || []).length} tracked equities`}
-            />
+          <Card className="table-card">
+            <div className="card-header table-card__head">
+              <div className="card-header__lead">
+                <span className="card-header__icon card-header__icon--primary" aria-hidden="true">
+                  <Icon name="table_chart" size={19} />
+                </span>
+                <div className="card-header__text">
+                  <h2 className="card-header__title">Full NSE 100 Alpha Leaderboard</h2>
+                  <p className="card-header__subtitle">
+                    Showing {filteredStocks.length} of {(data?.stocks || []).length} tracked equities
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            <div className="toolbar">
-              <div className="search-field">
-                <Icon name="search" size={18} className="search-field__icon" />
+            <div className="table-toolbar">
+              <div className="search-pill search-pill--compact">
+                <Icon name="search" size={18} className="search-pill__icon" />
                 <input
                   type="text"
-                  className="input search-field__input"
+                  className="search-pill__input"
+                  aria-label="Filter leaderboard by company or NSE ticker"
                   placeholder="Filter by company or NSE ticker..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -314,7 +338,7 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                 {searchTerm && (
                   <button
                     type="button"
-                    className="icon-btn search-field__clear"
+                    className="search-pill__clear"
                     onClick={() => setSearchTerm('')}
                     aria-label="Clear search"
                   >
@@ -323,12 +347,13 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                 )}
               </div>
 
-              <div className="chip-bar">
+              <div className="chip-bar" role="group" aria-label="Filter leaderboard by sector">
                 {MARKET_CATEGORIES.map((sec) => (
                   <button
                     key={sec}
                     type="button"
                     className={`filter-chip${sectorFilter === sec ? ' active' : ''}`}
+                    aria-pressed={sectorFilter === sec}
                     onClick={() => setSectorFilter(sec)}
                   >
                     {sec}
@@ -342,67 +367,123 @@ const AlphaRadarDashboard = ({ onJumpToForecast, onAddToOptimizer }) => {
                 icon="search_off"
                 title="No matching equities"
                 description="Try clearing the sector filter or searching for another NSE symbol."
-              />
+              >
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  onClick={() => {
+                    setSearchTerm('');
+                    setSectorFilter('All');
+                  }}
+                >
+                  Reset Filters
+                </button>
+              </EmptyState>
             ) : (
               <div className="table-scroll">
                 <table className="data-table data-table--interactive">
                   <thead>
                     <tr>
-                      <th onClick={() => handleSort('alpha_rank')}>Rank</th>
-                      <th>Company</th>
-                      <th className="num">Spot (₹)</th>
-                      <th className="num" onClick={() => handleSort('predicted_return_pct')}>
-                        AI Return ({data?.active_horizon}D)
+                      <th aria-sort={ariaSort('alpha_rank')}>
+                        <button type="button" className="th-sort-btn" onClick={() => handleSort('alpha_rank')}>
+                          Rank <Icon name={sortIcon('alpha_rank')} size={14} />
+                        </button>
                       </th>
-                      <th className="num">90% Range</th>
-                      <th className="num" onClick={() => handleSort('rr_ratio')}>R:R</th>
-                      <th className="num" onClick={() => handleSort('consensus_pct')}>Consensus</th>
-                      <th className="num" onClick={() => handleSort('mom_rank')}>Mom-30</th>
-                      <th className="num" onClick={() => handleSort('vol_ann_pct')}>Ann. Vol</th>
-                      <th className="num">Actions</th>
+                      <th>Company</th>
+                      <th className="col-num">Spot (₹)</th>
+                      <th className="col-num" aria-sort={ariaSort('predicted_return_pct')}>
+                        <button
+                          type="button"
+                          className="th-sort-btn th-sort-btn--right"
+                          onClick={() => handleSort('predicted_return_pct')}
+                        >
+                          AI Return ({data?.active_horizon}D) <Icon name={sortIcon('predicted_return_pct')} size={14} />
+                        </button>
+                      </th>
+                      <th className="col-num">90% Range</th>
+                      <th className="col-num" aria-sort={ariaSort('rr_ratio')}>
+                        <button
+                          type="button"
+                          className="th-sort-btn th-sort-btn--right"
+                          onClick={() => handleSort('rr_ratio')}
+                        >
+                          R:R <Icon name={sortIcon('rr_ratio')} size={14} />
+                        </button>
+                      </th>
+                      <th className="col-num" aria-sort={ariaSort('consensus_pct')}>
+                        <button
+                          type="button"
+                          className="th-sort-btn th-sort-btn--right"
+                          onClick={() => handleSort('consensus_pct')}
+                        >
+                          Consensus <Icon name={sortIcon('consensus_pct')} size={14} />
+                        </button>
+                      </th>
+                      <th className="col-num" aria-sort={ariaSort('mom_rank')}>
+                        <button
+                          type="button"
+                          className="th-sort-btn th-sort-btn--right"
+                          onClick={() => handleSort('mom_rank')}
+                        >
+                          Mom-30 <Icon name={sortIcon('mom_rank')} size={14} />
+                        </button>
+                      </th>
+                      <th className="col-num" aria-sort={ariaSort('vol_ann_pct')}>
+                        <button
+                          type="button"
+                          className="th-sort-btn th-sort-btn--right"
+                          onClick={() => handleSort('vol_ann_pct')}
+                        >
+                          Ann. Vol <Icon name={sortIcon('vol_ann_pct')} size={14} />
+                        </button>
+                      </th>
+                      <th className="col-num">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {filteredStocks.map((s) => (
                       <tr key={s.ticker}>
                         <td>
-                          <span className="rank-badge">{s.alpha_rank}</span>
+                          <span className="rank-badge mono-num">{s.alpha_rank}</span>
                         </td>
                         <td>
-                          <div className="table-symbol">
-                            <strong>{s.name}</strong>
-                            <span>{s.ticker.split('.')[0]} · {s.sector}</span>
+                          <div className="table-stock">
+                            <strong className="table-stock__name">{s.name}</strong>
+                            <span className="table-stock__ticker mono-num">
+                              {s.ticker.split('.')[0]} · {s.sector}
+                            </span>
                           </div>
                         </td>
-                        <td className="num">
-                          <div>₹{formatPrice(s.price)}</div>
-                          <small className={s.day_change_pct >= 0 ? 'is-up' : 'is-down'}>
+                        <td className="col-num">
+                          <div className="table-price mono-num">₹{formatPrice(s.price)}</div>
+                          <small className={`mono-num ${s.day_change_pct >= 0 ? 'is-up' : 'is-down'}`}>
                             {formatSigned(s.day_change_pct)}%
                           </small>
                         </td>
-                        <td className="num">
+                        <td className="col-num">
                           <ChangeBadge value={s.predicted_return_pct} />
                         </td>
-                        <td className="num">
-                          <small>
+                        <td className="col-num">
+                          <small className="mono-num table-muted">
                             ₹{formatPrice(s.lower_price)} – ₹{formatPrice(s.upper_price)}
                           </small>
                         </td>
-                        <td className="num">{s.rr_ratio}x</td>
-                        <td className="num">
+                        <td className="col-num mono-num">{s.rr_ratio}x</td>
+                        <td className="col-num">
                           <Badge tone={s.consensus_direction === 'bullish' ? 'up' : 'down'}>
                             {s.bullish_models}/{s.total_models}
                           </Badge>
                         </td>
-                        <td className="num">{s.mom_rank}</td>
-                        <td className="num">{s.vol_ann_pct}%</td>
-                        <td className="num">
+                        <td className="col-num mono-num">{s.mom_rank}</td>
+                        <td className="col-num mono-num">{s.vol_ann_pct}%</td>
+                        <td className="col-num">
                           <div className="table-actions">
                             <button
                               type="button"
                               className={`watch-star${isWatched(s.ticker) || isWatched(s.name) ? ' is-watched' : ''}`}
                               onClick={() => toggleWatch({ name: s.name, symbol: s.ticker })}
                               aria-label={isWatched(s.ticker) ? `Remove ${s.name} from watchlist` : `Add ${s.name} to watchlist`}
+                              aria-pressed={isWatched(s.ticker) || isWatched(s.name)}
                               title={isWatched(s.ticker) ? 'Remove from watchlist' : 'Add to watchlist'}
                             >
                               <Icon name="star" size={16} fill={isWatched(s.ticker) || isWatched(s.name)} />

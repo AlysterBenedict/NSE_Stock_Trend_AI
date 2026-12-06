@@ -18,8 +18,9 @@ const ComparisonControlPanel = ({
 }) => (
   <Card className="comparison-bar">
     <div className="comparison-bar__grid">
-      <Field label="Equity" hint="NSE">
+      <Field label="Equity" hint="NSE" htmlFor="comp-stock-select">
         <SearchableSelect
+          id="comp-stock-select"
           options={PREDICTION_STOCK_OPTIONS}
           value={stock}
           onChange={setStock}
@@ -27,8 +28,9 @@ const ComparisonControlPanel = ({
         />
       </Field>
 
-      <Field label="Model A">
+      <Field label="Model A" htmlFor="comp-algo1-select">
         <SearchableSelect
+          id="comp-algo1-select"
           options={ALGORITHM_OPTIONS}
           value={algo1}
           onChange={setAlgo1}
@@ -36,8 +38,9 @@ const ComparisonControlPanel = ({
         />
       </Field>
 
-      <Field label="Model B">
+      <Field label="Model B" htmlFor="comp-algo2-select">
         <SearchableSelect
+          id="comp-algo2-select"
           options={ALGORITHM_OPTIONS}
           value={algo2}
           onChange={setAlgo2}
@@ -45,10 +48,11 @@ const ComparisonControlPanel = ({
         />
       </Field>
 
-      <Field label="Target Date">
+      <Field label="Target Date" htmlFor="comp-date-input">
         <input
+          id="comp-date-input"
           type="date"
-          className="input"
+          className="input mono-num"
           value={date}
           onChange={(e) => setDate(e.target.value)}
           min={format(new Date(), 'yyyy-MM-dd')}

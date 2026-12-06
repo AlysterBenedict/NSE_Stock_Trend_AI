@@ -29,6 +29,7 @@ const LlmSettingsPopup = ({
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
+        anchorRef?.current?.focus?.();
       }
     };
     const handlePointerDown = (e) => {
@@ -66,7 +67,7 @@ const LlmSettingsPopup = ({
     e.preventDefault();
     const trimmed = apiKey.trim();
     if (trimmed.length < 20 || /\s/.test(trimmed)) {
-      setError('Enter a valid NVIDIA API key (20-256 characters, no spaces).');
+      setError('Enter a valid NVIDIA API key (20–256 characters, no spaces).');
       setFeedback('');
       return;
     }
@@ -113,7 +114,7 @@ const LlmSettingsPopup = ({
       <header className="llm-popup-card__head">
         <div className="llm-popup-card__brand">
           <span className="llm-popup-card__logo-wrap">
-            <NvidiaMark size={24} />
+            <NvidiaMark size={22} />
           </span>
           <div>
             <h3 className="llm-popup-card__title">LLM Connection</h3>
@@ -123,7 +124,7 @@ const LlmSettingsPopup = ({
 
         <div className="llm-popup-card__head-right">
           <span className={`badge ${isAnyOnline ? 'badge--up' : 'badge--error'}`}>
-            <span className={`llm-status-dot ${isAnyOnline ? 'is-green' : 'is-red'}`} />
+            <span className={`llm-status-dot ${isAnyOnline ? 'is-online' : 'is-offline'}`} />
             {activeDisplay}
           </span>
           <button
@@ -140,10 +141,12 @@ const LlmSettingsPopup = ({
       <div className="llm-status-list">
         <div className="llm-status-item">
           <div className="llm-status-item__label">
-            <span className={`llm-status-dot ${lmOnline ? 'is-green' : 'is-red'}`} />
+            <span className={`llm-status-dot ${lmOnline ? 'is-online' : 'is-offline'}`} />
             <div>
               <strong>1. Local LM Studio</strong>
-              <small>{llmSettings?.local_model_display || 'Local LLM'} ({llmSettings?.local_model || 'google/gemma-4-26b-a4b'})</small>
+              <small className="mono-num">
+                {llmSettings?.local_model_display || 'Local LLM'} ({llmSettings?.local_model || 'google/gemma-4-26b-a4b'})
+              </small>
             </div>
           </div>
           <span className={`llm-status-item__state ${lmOnline ? 'is-online' : 'is-offline'}`}>
@@ -153,15 +156,15 @@ const LlmSettingsPopup = ({
 
         <div className="llm-status-item">
           <div className="llm-status-item__label">
-            <span className={`llm-status-dot ${nvidiaOnline ? 'is-green' : 'is-red'}`} />
+            <span className={`llm-status-dot ${nvidiaOnline ? 'is-online' : 'is-offline'}`} />
             <div>
               <strong>2. NVIDIA NIM Fallback</strong>
-              <small>
+              <small className="mono-num">
                 {llmSettings?.nvidia_model_display || 'Nemotron 550B'} ({llmSettings?.nvidia_model || 'nvidia/nemotron-3-ultra-550b-a55b'})
               </small>
             </div>
           </div>
-          <span className={`llm-status-item__state ${nvidiaOnline ? 'is-online' : 'is-offline'}`}>
+          <span className={`llm-status-item__state mono-num ${nvidiaOnline ? 'is-online' : 'is-offline'}`}>
             {hasApiKey
               ? llmSettings?.masked_key || 'Key Saved'
               : nvidiaOnline
@@ -182,7 +185,7 @@ const LlmSettingsPopup = ({
             <input
               type={showKey ? 'text' : 'password'}
               id="popup-nvidia-key"
-              className="input input--with-icon input--with-action"
+              className="input input--with-icon input--with-action mono-num"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
               autoComplete="off"

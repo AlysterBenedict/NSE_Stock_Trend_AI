@@ -62,6 +62,11 @@ const OpenPositionsDashboard = () => {
     return sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward';
   };
 
+  const ariaSort = (key) => {
+    if (sortConfig.key !== key) return 'none';
+    return sortConfig.direction === 'asc' ? 'ascending' : 'descending';
+  };
+
   const rankBadgeClass = (index) => {
     if (index === 0) return 'rank-pill rank-pill--1';
     if (index === 1) return 'rank-pill rank-pill--2';
@@ -72,10 +77,8 @@ const OpenPositionsDashboard = () => {
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="NSE Daily Movers"
-        icon="leaderboard"
         title="Market Positions"
-        description="Ranked daily gainers and decliners across tracked NSE constituents. Click any column header to sort."
+        description="Ranked daily gainers and decliners across tracked NSE constituents. Select any column header to sort."
       />
 
       {stats && (
@@ -118,6 +121,7 @@ const OpenPositionsDashboard = () => {
             <input
               type="text"
               className="search-pill__input"
+              aria-label="Filter positions by stock or ticker"
               placeholder="Filter table by stock or ticker..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -140,6 +144,7 @@ const OpenPositionsDashboard = () => {
                 key={t.id}
                 type="button"
                 className={`segmented__btn${directionFilter === t.id ? ' active' : ''}`}
+                aria-pressed={directionFilter === t.id}
                 onClick={() => setDirectionFilter(t.id)}
               >
                 {t.label}
@@ -161,35 +166,35 @@ const OpenPositionsDashboard = () => {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th className="col-rank" onClick={() => handleSort('pChange')}>
-                    <span className="th-btn">
-                      Rank <Icon name={sortIcon('pChange')} size={15} />
-                    </span>
+                  <th className="col-rank" aria-sort={ariaSort('pChange')}>
+                    <button type="button" className="th-sort-btn" onClick={() => handleSort('pChange')}>
+                      Rank <Icon name={sortIcon('pChange')} size={14} />
+                    </button>
                   </th>
-                  <th onClick={() => handleSort('name')}>
-                    <span className="th-btn">
-                      Stock <Icon name={sortIcon('name')} size={15} />
-                    </span>
+                  <th aria-sort={ariaSort('name')}>
+                    <button type="button" className="th-sort-btn" onClick={() => handleSort('name')}>
+                      Stock <Icon name={sortIcon('name')} size={14} />
+                    </button>
                   </th>
-                  <th className="col-num" onClick={() => handleSort('price')}>
-                    <span className="th-btn th-btn--right">
-                      Current Price <Icon name={sortIcon('price')} size={15} />
-                    </span>
+                  <th className="col-num" aria-sort={ariaSort('price')}>
+                    <button type="button" className="th-sort-btn th-sort-btn--right" onClick={() => handleSort('price')}>
+                      Current Price <Icon name={sortIcon('price')} size={14} />
+                    </button>
                   </th>
-                  <th className="col-num" onClick={() => handleSort('open')}>
-                    <span className="th-btn th-btn--right">
-                      Open <Icon name={sortIcon('open')} size={15} />
-                    </span>
+                  <th className="col-num" aria-sort={ariaSort('open')}>
+                    <button type="button" className="th-sort-btn th-sort-btn--right" onClick={() => handleSort('open')}>
+                      Open <Icon name={sortIcon('open')} size={14} />
+                    </button>
                   </th>
-                  <th className="col-num" onClick={() => handleSort('close')}>
-                    <span className="th-btn th-btn--right">
-                      Prev Close <Icon name={sortIcon('close')} size={15} />
-                    </span>
+                  <th className="col-num" aria-sort={ariaSort('close')}>
+                    <button type="button" className="th-sort-btn th-sort-btn--right" onClick={() => handleSort('close')}>
+                      Prev Close <Icon name={sortIcon('close')} size={14} />
+                    </button>
                   </th>
-                  <th className="col-num" onClick={() => handleSort('pChange')}>
-                    <span className="th-btn th-btn--right">
-                      Gain / Loss % <Icon name={sortIcon('pChange')} size={15} />
-                    </span>
+                  <th className="col-num" aria-sort={ariaSort('pChange')}>
+                    <button type="button" className="th-sort-btn th-sort-btn--right" onClick={() => handleSort('pChange')}>
+                      Gain / Loss % <Icon name={sortIcon('pChange')} size={14} />
+                    </button>
                   </th>
                 </tr>
               </thead>
@@ -202,17 +207,17 @@ const OpenPositionsDashboard = () => {
                   return (
                     <tr key={stock.symbol}>
                       <td className="col-rank">
-                        <span className={rankBadgeClass(index)}>{index + 1}</span>
+                        <span className={`${rankBadgeClass(index)} mono-num`}>{index + 1}</span>
                       </td>
                       <td>
                         <div className="table-stock">
                           <span className="table-stock__name">{stock.name}</span>
-                          <span className="table-stock__ticker">{stock.symbol.split('.')[0]}</span>
+                          <span className="table-stock__ticker mono-num">{stock.symbol.split('.')[0]}</span>
                         </div>
                       </td>
-                      <td className="col-num table-price">₹{formatPrice(stock.price)}</td>
-                      <td className="col-num table-muted">₹{formatPrice(stock.open)}</td>
-                      <td className="col-num table-muted">₹{formatPrice(stock.close)}</td>
+                      <td className="col-num table-price mono-num">₹{formatPrice(stock.price)}</td>
+                      <td className="col-num table-muted mono-num">₹{formatPrice(stock.open)}</td>
+                      <td className="col-num table-muted mono-num">₹{formatPrice(stock.close)}</td>
                       <td className="col-num">
                         <div className="table-change-cell">
                           <div className="magnitude-bar" aria-hidden="true">
